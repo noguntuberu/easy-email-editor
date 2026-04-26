@@ -2,7 +2,6 @@ import React from 'react';
 import { IBlock, IBlockData } from '@core/typings';
 import { BasicType } from '@core/constants';
 import { createBlock } from '@core/utils/createBlock';
-import { getImg } from '@core/utils/getImg';
 import { mergeBlock } from '@core/utils/mergeBlock';
 import { t } from '@core/utils';
 import { BasicBlock } from '@core/components/BasicBlock';
@@ -61,29 +60,41 @@ export const Social: IBlock<ISocial> = createBlock({
     return t('Social');
   },
   type: BasicType.SOCIAL,
-  create: (payload) => {
+  create: payload => {
     const defaultData: ISocial = {
       type: BasicType.SOCIAL,
       data: {
         value: {
           elements: [
             {
-              href: '#',
+              href: 'https://facebook.com',
               target: '_blank',
-              src: getImg('IMAGE_02'),
-              content: 'Facebook',
+              src: 'https://files.go-mailer.com/images/c78f66243558c6935e896aae5d6ca636_facebook.png',
+              content: '',
             },
             {
-              href: '#',
+              href: 'https://instagram.com',
               target: '_blank',
-              src: getImg('IMAGE_03'),
-              content: 'Google',
+              src: 'https://files.go-mailer.com/images/e5ad6e950e3d5b7e2a87a7ac5b67bcf5_instagram.png',
+              content: '',
             },
             {
-              href: '',
+              href: 'https://x.com',
               target: '_blank',
-              src: getImg('IMAGE_04'),
-              content: 'Twitter',
+              src: 'https://files.go-mailer.com/images/6352d995b0c2a0f882503daa1d99a2e7_twitter.png',
+              content: '',
+            },
+            {
+              href: 'https://linkedin.com',
+              target: '_blank',
+              src: 'https://files.go-mailer.com/images/4fa462bb6559d22aa463e908d64bf9de_linkedin.png',
+              content: '',
+            },
+            {
+              href: 'https://tiktok.com',
+              target: '_blank',
+              src: 'https://files.go-mailer.com/images/e4b2abb3005acc98887f6b8bb70d3ca6_tik-tok.png',
+              content: '',
             },
           ],
         },
@@ -101,6 +112,7 @@ export const Social: IBlock<ISocial> = createBlock({
         'text-padding': '4px 4px 4px 0px',
         'icon-padding': '0px',
         'icon-size': '20px',
+        'container-background-color': '#ffffff',
       },
       children: [],
     };
@@ -109,18 +121,24 @@ export const Social: IBlock<ISocial> = createBlock({
   validParentType: [BasicType.COLUMN],
   render(params) {
     const { data } = params;
-    const elements = (data ).data.value.elements
-      .map((element) => {
+    const elements = data.data.value.elements
+      .map(element => {
         const elementAttributeStr = Object.keys(element)
-          .filter((key) => key !== 'content' && element[key as keyof typeof element] !== '') // filter att=""
-          .map((key) => `${key}="${element[key as keyof typeof element]}"`)
+          .filter(key => key !== 'content' && element[key as keyof typeof element] !== '') // filter att=""
+          .map(key => `${key}="${element[key as keyof typeof element]}"`)
           .join(' ');
         return `
           <mj-social-element ${elementAttributeStr}>${element.content ?? ''}</mj-social-element>
           `;
       })
       .join('\n');
-    return <BasicBlock params={params} tag="mj-social">{elements}</BasicBlock>;
-
+    return (
+      <BasicBlock
+        params={params}
+        tag='mj-social'
+      >
+        {elements}
+      </BasicBlock>
+    );
   },
 });

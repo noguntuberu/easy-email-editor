@@ -12,7 +12,7 @@ export interface CollapseWrapperProps {
 
 export const CollapseWrapper: React.FC<CollapseWrapperProps> = props => {
   const { enabledLogic } = useEditorProps();
-  const [activeKeys, setActiveKeys] = useState<string[]>(props.defaultActiveKey);
+  const [activeKeys, setActiveKeys] = useState<string[]>([props.defaultActiveKey[0]]);
 
   const { focusBlock } = useBlock();
   const value = focusBlock?.data.value;
@@ -25,9 +25,13 @@ export const CollapseWrapper: React.FC<CollapseWrapperProps> = props => {
   const conditionEnabled =
     isAdvancedBlockType && Boolean(value?.condition && value?.condition?.enabled);
 
-  const onChange = useCallback((key: string, keys: string[]) => {
-    setActiveKeys(keys);
-  }, []);
+  // Accordion: only one panel open at a time
+  const onChange = useCallback(
+    (key: string, keys: string[]) => {
+      setActiveKeys(keys.length > activeKeys.length ? [key] : []);
+    },
+    [activeKeys],
+  );
 
   useEffect(() => {
     if (!isAdvancedBlockType) return;

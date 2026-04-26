@@ -37,7 +37,9 @@ export const Image: IBlock<IImage> = createBlock({
         align: 'center',
         height: 'auto',
         padding: '10px 25px 10px 25px',
-        src: '',
+        src: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNjAwIDQwMCI+PHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNlOGU0ZTAiLz48cmVjdCB4PSIyMTUiIHk9IjEyNSIgd2lkdGg9IjE3MCIgaGVpZ2h0PSIxNTAiIHJ4PSIxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzhjNGMwIiBzdHJva2Utd2lkdGg9IjQiLz48Y2lyY2xlIGN4PSIyNTgiIGN5PSIxNjgiIHI9IjIwIiBmaWxsPSIjYzhjNGMwIi8+PHBhdGggZD0iTTIxNSAyNDAgTDI2OCAxOTIgTDMwOCAyMjIgTDM0NSAxOTggTDM4NSAyNDBaIiBmaWxsPSIjZDBjY2M4Ii8+PHRleHQgeD0iMzAwIiB5PSIzMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmaWxsPSIjYjhiNGIwIj5BZGQgYW4gaW1hZ2U8L3RleHQ+PC9zdmc+',
+        'container-background-color': '#ffffff',
+        width: '200px',
       },
       children: [],
     };

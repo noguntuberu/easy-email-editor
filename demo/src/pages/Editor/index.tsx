@@ -4,15 +4,7 @@ import { useDispatch } from 'react-redux';
 import template from '@demo/store/template';
 import { useAppSelector } from '@demo/hooks/useAppSelector';
 import { useLoading } from '@demo/hooks/useLoading';
-import {
-  Button,
-  ConfigProvider,
-  Dropdown,
-  Menu,
-  Message,
-  PageHeader,
-  Select,
-} from '@arco-design/web-react';
+import { Button, ConfigProvider, Message, Select } from '@arco-design/web-react';
 import { useQuery } from '@demo/hooks/useQuery';
 import { useHistory } from 'react-router-dom';
 import { cloneDeep } from 'lodash';
@@ -37,7 +29,8 @@ import {
   IBlockData,
   JsonToMjml,
 } from '@go-mailer/easy-email-core';
-import { ExtensionProps, StandardLayout } from '@go-mailer/easy-email-extensions';
+import { ExtensionProps, GoMailerLayout } from '@go-mailer/easy-email-extensions';
+import { GoMailerBar } from '@demo/components/GoMailerBar';
 import { AutoSaveAndRestoreEmail } from '@demo/components/AutoSaveAndRestoreEmail';
 
 import '@go-mailer/easy-email-editor/lib/style.css';
@@ -49,79 +42,11 @@ import enUS from '@arco-design/web-react/es/locale/en-US';
 
 import { useShowCommercialEditor } from '@demo/hooks/useShowCommercialEditor';
 import { useWindowSize } from 'react-use';
-import { AdvancedAccordion } from '../../../../packages/easy-email-core/src/blocks/advanced/blocks';
+import { CustomBlocksType } from '@demo/components/CustomBlocks/constants';
+import { ProductRecommendation } from '@demo/components/CustomBlocks/ProductRecommendation';
 // import { AdvancedAccordion } from '@go-mailer/easy-email-core/src/blocks/advanced/blocks';
 
-const defaultCategories: ExtensionProps['categories'] = [
-  {
-    label: 'Content',
-    active: true,
-    blocks: [
-      {
-        type: AdvancedType.TEXT,
-      },
-      {
-        type: AdvancedType.IMAGE,
-      },
-      {
-        type: AdvancedType.BUTTON,
-      },
-      {
-        type: AdvancedType.SOCIAL,
-      },
-      {
-        type: AdvancedType.DIVIDER,
-      },
-      {
-        type: AdvancedType.SPACER,
-      },
-      {
-        type: AdvancedType.HERO,
-      },
-      {
-        type: AdvancedType.WRAPPER,
-      },
-      {
-        type: AdvancedType.TABLE,
-      },
-    ],
-  },
-  {
-    label: 'Layout',
-    active: true,
-    displayType: 'column',
-    blocks: [
-      {
-        title: '2 columns',
-        payload: [
-          ['50%', '50%'],
-          ['33%', '67%'],
-          ['67%', '33%'],
-          ['25%', '75%'],
-          ['75%', '25%'],
-        ],
-      },
-      {
-        title: '3 columns',
-        payload: [
-          ['33.33%', '33.33%', '33.33%'],
-          ['25%', '25%', '50%'],
-          ['50%', '25%', '25%'],
-        ],
-      },
-      {
-        title: '4 columns',
-        payload: [['25%', '25%', '25%', '25%']],
-      },
-    ],
-  },
-  {
-    label: 'Custom',
-    active: false,
-    displayType: 'grid',
-    blocks: [{ type: BasicType.ACCORDION, payload: AdvancedAccordion }],
-  },
-];
+import '../../components/CustomBlocks';
 
 export default function Editor() {
   const { featureEnabled } = useShowCommercialEditor();
@@ -217,72 +142,36 @@ export default function Editor() {
 
   return (
     <ConfigProvider locale={enUS}>
-      <div>
+      <div style={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
         <style>{blueTheme}</style>
         <EmailEditorProvider
-          height={featureEnabled ? 'calc(100vh - 108px)' : 'calc(100vh - 68px)'}
+          height='calc(100vh - 54px)'
           data={initialValues}
           onUploadImage={onUploadImage}
           onSubmit={onSubmit}
           dashed={false}
-          compact={compact}
+          compact={false}
+          personalizations={[
+            { value: '@first_name', label: 'First name' },
+            { value: '@last_name', label: 'Last name' },
+            { value: '@email', label: 'Email address' },
+            { value: '@company', label: 'Company' },
+            { value: '@unsubscribe_link', label: 'Unsubscribe link' },
+          ]}
         >
-          {({ values }, { submit, restart }) => {
+          {({ values }, { submit }) => {
             return (
               <>
-                <PageHeader
-                  style={{ background: 'var(--color-bg-2)' }}
-                  backIcon
-                  title='Edit'
-                  onBack={() => history.push('/')}
-                  extra={
-                    <Stack alignment='center'>
-                      <Dropdown
-                        droplist={
-                          <Menu>
-                            <Menu.Item
-                              key='Export MJML'
-                              onClick={() => onExportMJML(values)}
-                            >
-                              Export MJML
-                            </Menu.Item>
-                            <Menu.Item
-                              key='Export HTML'
-                              onClick={() => onExportHTML(values)}
-                            >
-                              Export HTML
-                            </Menu.Item>
-                            <Menu.Item
-                              key='Export JSON'
-                              onClick={() => onExportJSON(values)}
-                            >
-                              Export JSON
-                            </Menu.Item>
-                          </Menu>
-                        }
-                      >
-                        <Button>
-                          <strong>Export</strong>
-                        </Button>
-                      </Dropdown>
-                      <Button
-                        type='primary'
-                        target='_blank'
-                        href='https://demo.easyemail.pro?utm_source=easyemail'
-                      >
-                        Try commercial version
-                      </Button>
-                    </Stack>
-                  }
+                <GoMailerBar
+                  templateName={templateData?.title || 'Untitled'}
+                  onExportMJML={() => onExportMJML(values)}
+                  onExportHTML={() => onExportHTML(values)}
+                  onExportJSON={() => onExportJSON(values)}
+                  onSave={submit}
                 />
-
-                <StandardLayout
-                  categories={defaultCategories}
-                  showSourceCode={false}
-                  showBlockLayer={false}
-                >
+                <GoMailerLayout showSourceCode={false}>
                   <EmailEditor />
-                </StandardLayout>
+                </GoMailerLayout>
                 <AutoSaveAndRestoreEmail />
               </>
             );

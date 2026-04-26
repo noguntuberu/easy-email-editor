@@ -99,7 +99,7 @@ export function Social() {
                 offset={1}
                 span={11}
               >
-                <ContainerBackgroundColor title={t('Background color')} />
+                <ContainerBackgroundColor title={t('Background')} />
               </Grid.Col>
             </Grid.Row>
             <Grid.Row>
@@ -205,17 +205,15 @@ function SocialElement({
   }, [socialIcons]);
 
   return (
-    <Space direction='vertical'>
+    <div>
       <ImageUploaderField
         label={t('Image')}
         autoCompleteOptions={autoCompleteOptions}
         labelHidden
         name={`${focusIdx}.data.value.elements.[${index}].src`}
-        //helpText={t('The image suffix should be .jpg, jpeg, png, gif, etc. Otherwise, the picture may not be displayed normally.')}
         uploadHandler={onUploadImage}
       />
-
-      <Grid.Row>
+      <Grid.Row style={{ marginTop: 6 }}>
         <Grid.Col span={11}>
           <TextField
             label={t('Text')}
@@ -234,20 +232,6 @@ function SocialElement({
           />
         </Grid.Col>
       </Grid.Row>
-      {/* <Grid.Row>
-        <Grid.Col span={11}>
-          <InputWithUnitField
-            label={t('Icon width')}
-            name={`${focusIdx}.data.value.elements.[${index}].icon-size`}
-          />
-        </Grid.Col>
-        <Grid.Col offset={1} span={11}>
-          <InputWithUnitField
-            label={t('Icon height')}
-            name={`${focusIdx}.data.value.elements.[${index}].icon-height`}
-          />
-        </Grid.Col>
-      </Grid.Row> */}
-    </Space>
+    </div>
   );
 }

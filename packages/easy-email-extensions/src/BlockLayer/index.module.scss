@@ -4,6 +4,7 @@
   justify-content: space-between;
   align-items: center;
   position: relative;
+  font-size: 13px;
 
   :global {
     .icon-eye {
@@ -12,17 +13,18 @@
       transform: translateY(-50%);
       right: 30px;
       opacity: 0;
-      font-size: 14px;
-      color: rgb(var(--primary-6)) !important;
+      font-size: 13px;
+      color: #6366f1 !important;
+      transition: opacity 0.15s ease;
     }
     .icon-eye-invisible {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 14px;
+      font-size: 13px;
       right: 30px;
       opacity: 1 !important;
-      color: rgb(var(--primary-6)) !important;
+      color: #6366f1 !important;
     }
   }
 }
@@ -31,7 +33,12 @@
 }
 
 :global(#BlockLayerManager .arco-tree-node-selected .arco-tree-node-title) {
-  background-color: rgb(var(--primary-1));
+  background-color: #ede9fe;
+  border-radius: 6px;
+}
+:global(#BlockLayerManager .arco-tree-node-title:hover) {
+  background-color: #f5f3ff;
+  border-radius: 6px;
 }
 :global(#BlockLayerManager .arco-tree-node-title:hover .icon-eye) {
   opacity: 1;

@@ -1,4 +1,5 @@
 import { BasicType, AdvancedType } from '@go-mailer/easy-email-core';
+import { VideoBlockType } from '../GoMailerLayout/VideoBlock';
 import { get } from 'lodash';
 
 let iconsMap = {
@@ -33,6 +34,8 @@ let iconsMap = {
   [AdvancedType.COLUMN]: 'icon-column',
   [AdvancedType.GROUP]: 'icon-group',
   [AdvancedType.HERO]: 'icon-hero',
+
+  [VideoBlockType]: 'icon-img',
 };
 
 export function getIconNameByBlockType(type: string) {

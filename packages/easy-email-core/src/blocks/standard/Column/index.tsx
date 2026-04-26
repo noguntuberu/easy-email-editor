@@ -36,6 +36,7 @@ export const Column = createBlock<IColumn>({
         padding: '0px 0px 0px 0px',
         border: 'none',
         'vertical-align': 'top',
+        'background-color': '#ffffff',
       },
       children: [],
     };

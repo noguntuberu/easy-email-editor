@@ -11,6 +11,7 @@ import { Color } from '@extensions/AttributePanel/components/attributes/Color';
 import { Align } from '@extensions/AttributePanel/components/attributes/Align';
 import { LineHeight } from '@extensions/AttributePanel/components/attributes/LineHeight';
 import { LetterSpacing } from '@extensions/AttributePanel/components/attributes/LetterSpacing';
+import { PersonalizationPanel } from '@extensions/AttributePanel/components/attributes/PersonalizationPanel';
 
 import { AttributesPanelWrapper } from '@extensions/AttributePanel/components/attributes/AttributesPanelWrapper';
 import { Collapse, Grid, Space, Tooltip, Button } from '@arco-design/web-react';
@@ -35,6 +36,14 @@ export function Text() {
     >
       <CollapseWrapper defaultActiveKey={['0', '1', '2']}>
         <Collapse.Item
+          name='5'
+          header={t('Personalization')}
+          style={{ padding: '10px 16px' }}
+          contentStyle={{ padding: 0 }}
+        >
+          <PersonalizationPanel />
+        </Collapse.Item>
+        <Collapse.Item
           name='0'
           header={t('Dimension')}
         >
@@ -49,13 +58,13 @@ export function Text() {
         >
           <Grid.Row>
             <Grid.Col span={11}>
-              <Color />
+              <Color title={t('Text')} />
             </Grid.Col>
             <Grid.Col
               offset={1}
               span={11}
             >
-              <ContainerBackgroundColor title={t('Background color')} />
+              <ContainerBackgroundColor title={t('Background')} />
             </Grid.Col>
           </Grid.Row>
         </Collapse.Item>

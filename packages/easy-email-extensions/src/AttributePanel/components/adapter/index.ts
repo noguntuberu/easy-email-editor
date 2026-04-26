@@ -3,3 +3,4 @@ export { pixelAdapter } from './pixel.adapter';
 export { sliderAdapter } from './slider.adapter';
 export { colorAdapter } from './color.adapter';
 export { imageHeightAdapter } from './image-height.adapter';
+export { percentAdapter } from './percent.adapter';

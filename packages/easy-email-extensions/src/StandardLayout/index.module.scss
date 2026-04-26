@@ -2,6 +2,8 @@
   :global {
     .arco-layout-sider-children {
       overflow-x: hidden;
+      background: #fff;
+      border-right: 1px solid #e2e8f0;
       .arco-tabs-content {
         padding: 0;
       }
@@ -10,7 +12,21 @@
       overflow: visible;
     }
     .easy-email-editor-tabWrapper {
-      padding: 5px;
+      padding: 5px 12px;
+    }
+    .arco-card {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    .arco-collapse-item-header {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6b7280;
+      padding: 10px 16px;
     }
   }
 }

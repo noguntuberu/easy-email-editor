@@ -49,8 +49,12 @@ export function BasicTools() {
         style={{
           position: 'relative',
           marginRight: 10,
-          color: '#fff',
+          color: '#9d9791',
           fontFamily: '-apple-system, BlinkMacSystemFont, San Francisco, Segoe UI',
+          fontSize: 11,
+          fontWeight: 600,
+          textTransform: 'uppercase',
+          letterSpacing: '0.06em',
         }}
       >
         Text

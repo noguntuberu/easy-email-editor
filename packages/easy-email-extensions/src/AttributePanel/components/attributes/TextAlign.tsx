@@ -30,7 +30,7 @@ export function TextAlign({ name }: { name?: string }) {
     return (
       <Stack>
         <RadioGroupField
-          label={t('Text align')}
+          label={t('Align')}
           name={name || `${focusIdx}.attributes.text-align`}
           options={options}
         />

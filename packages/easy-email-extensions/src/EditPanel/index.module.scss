@@ -3,12 +3,18 @@
     .arco-tabs-header {
       width: 100%;
       display: flex;
+      border-bottom: 1px solid #e2e8f0;
+      background: #fff;
       .arco-tabs-header-title {
         flex: 1;
         margin: 0px !important;
         padding: 0 !important;
-        height: 60px;
-        line-height: 60px;
+        height: 48px;
+        line-height: 48px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #6b7280;
+        transition: color 0.15s ease;
         .arco-tabs-header-title-text {
           display: block;
           text-align: center;
@@ -17,7 +23,18 @@
             display: none;
           }
         }
+        &.arco-tabs-header-title-active {
+          color: #6366f1;
+        }
       }
+    }
+  }
+}
+
+.blocksPanel {
+  :global {
+    .arco-layout-sider-children {
+      background: #fafafa;
     }
   }
 }

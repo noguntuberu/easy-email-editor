@@ -17,7 +17,7 @@ export const Spacer: IBlock<ISpacer> = createBlock({
     return t('Spacer');
   },
   type: BasicType.SPACER,
-  create: (payload) => {
+  create: payload => {
     const defaultData: ISpacer = {
       type: BasicType.SPACER,
       data: {
@@ -25,6 +25,7 @@ export const Spacer: IBlock<ISpacer> = createBlock({
       },
       attributes: {
         height: '20px',
+        'container-background-color': '#ffffff',
       },
       children: [],
     };
@@ -32,6 +33,11 @@ export const Spacer: IBlock<ISpacer> = createBlock({
   },
   validParentType: [BasicType.COLUMN, BasicType.HERO],
   render(params) {
-    return <BasicBlock params={params} tag="mj-spacer" />;
+    return (
+      <BasicBlock
+        params={params}
+        tag='mj-spacer'
+      />
+    );
   },
 });

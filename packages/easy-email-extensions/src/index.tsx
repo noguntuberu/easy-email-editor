@@ -7,6 +7,8 @@ export * from './SourceCodePanel';
 export * from './InteractivePrompt';
 export * from './SimpleLayout';
 export * from './StandardLayout';
+export * from './TwoColumnLayout';
+export * from './GoMailerLayout';
 export * from './MergeTagBadgePrompt';
 export * from './components/Providers/ExtensionProvider';
 export * from './constants';

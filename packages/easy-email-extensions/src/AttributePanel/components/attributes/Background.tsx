@@ -41,7 +41,7 @@ export function Background() {
         direction='vertical'
       >
         <ImageUploaderField
-          label={t('Background image')}
+          label={t('Image')}
           name={`${focusIdx}.attributes.background-url`}
           helpText={t(
             'The image suffix should be .jpg, jpeg, png, gif, etc. Otherwise, the picture may not be displayed normally.',
@@ -58,14 +58,14 @@ export function Background() {
             span={11}
           >
             <SelectField
-              label={t('Background repeat')}
+              label={t('Repeat')}
               name={`${focusIdx}.attributes.background-repeat`}
               options={backgroundRepeatOptions}
             />
           </Grid.Col>
         </Grid.Row>
         <TextField
-          label={t('Background size')}
+          label={t('Size')}
           name={`${focusIdx}.attributes.background-size`}
         />
       </Space>

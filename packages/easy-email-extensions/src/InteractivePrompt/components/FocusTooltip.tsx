@@ -83,7 +83,7 @@ export function FocusTooltip() {
             </BlockAvatarWrapper>
           </div>
 
-          {/* outline */}
+          {/* outline — hidden for the root page block */}
           <div
             style={{
               position: 'absolute',
@@ -94,7 +94,7 @@ export function FocusTooltip() {
               width: '100%',
               height: '100%',
               outlineOffset: '-2px',
-              outline: '2px solid var(--selected-color)',
+              outline: isPage ? 'none' : '2px dashed var(--selected-color)',
             }}
           />
           <div

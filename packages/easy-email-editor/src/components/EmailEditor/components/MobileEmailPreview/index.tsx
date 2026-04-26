@@ -36,7 +36,7 @@ export function MobileEmailPreview() {
         alignItems: 'center',
         justifyContent: 'center',
         overflow: 'auto',
-        padding: '10px 0px',
+        padding: '16px 0px',
         boxSizing: 'border-box',
       }}
     >

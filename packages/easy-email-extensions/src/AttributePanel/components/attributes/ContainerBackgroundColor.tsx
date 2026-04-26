@@ -2,11 +2,7 @@ import React, { useMemo } from 'react';
 import { ColorPickerField } from '../../../components/Form';
 import { useFocusIdx } from '@go-mailer/easy-email-editor';
 
-export function ContainerBackgroundColor({
-  title = t('Container background color'),
-}: {
-  title?: string;
-}) {
+export function ContainerBackgroundColor({ title = t('Color') }: { title?: string }) {
   const { focusIdx } = useFocusIdx();
 
   return useMemo(() => {

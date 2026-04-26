@@ -63,6 +63,7 @@ export const Button = createBlock<IButton>({
         border: 'none',
         'text-align': 'center',
         href: '#',
+        'container-background-color': '#ffffff',
       },
       children: [],
     };

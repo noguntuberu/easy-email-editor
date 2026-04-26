@@ -8,22 +8,30 @@
   appearance: none;
   cursor: pointer !important;
   white-space: nowrap;
-  transition: all 0.1s linear;
+  transition: background 0.1s, color 0.1s;
   box-sizing: border-box;
-  border-radius: 2px;
+  border-radius: 6px;
   border: none;
   background-color: transparent;
-  color: #fff;
-  width: 28px;
-  height: 27px;
+  color: #3d3a35;
+  width: 30px;
+  height: 28px;
+  font-size: 13px;
+
   &:hover {
-    background-color: rgba(242, 243, 245, 1);
-    color: rgb(78, 89, 105);
+    background-color: rgba(26, 24, 20, 0.07);
+    color: #1a1814;
   }
 }
+
 .easy-email-extensions-emailToolItem-active {
-  background-color: rgba(242, 243, 245, 1);
-  color: rgb(78, 89, 105);
+  background-color: rgba(99, 102, 241, 0.1);
+  color: #6366f1;
+
+  &:hover {
+    background-color: rgba(99, 102, 241, 0.15);
+    color: #6366f1;
+  }
 }
 
 .easy-email-extensions-divider {
@@ -31,5 +39,6 @@
   display: inline-flex;
   width: 1px;
   height: 16px;
-  background-color: rgba(128, 128, 128, 0.9);
+  background-color: rgba(26, 24, 20, 0.1);
+  margin: 0 2px;
 }

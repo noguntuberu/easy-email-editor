@@ -1,0 +1,82 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+/* ─── Range track + thumb ─────────────────────────────────── */
+.range {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+  min-width: 0;
+
+  /* Two-tone track: filled left = indigo, unfilled right = #dedad6 */
+  background: linear-gradient(
+    to right,
+    #6366f1 0%,
+    #6366f1 var(--fill, 0%),
+    #dedad6 var(--fill, 0%),
+    #dedad6 100%
+  );
+
+  /* ── Webkit thumb ── */
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #6366f1;
+    box-shadow: 0 1px 5px rgba(99, 102, 241, 0.22);
+    transition: transform 0.12s, box-shadow 0.12s;
+    cursor: grab;
+
+    &:active {
+      cursor: grabbing;
+      transform: scale(1.2);
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
+    }
+  }
+
+  &:hover::-webkit-slider-thumb {
+    transform: scale(1.15);
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
+  }
+
+  /* ── Firefox thumb ── */
+  &::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #6366f1;
+    box-shadow: 0 1px 5px rgba(99, 102, 241, 0.22);
+    cursor: grab;
+    transition: transform 0.12s;
+  }
+
+  /* Firefox filled track */
+  &::-moz-range-progress {
+    background: #6366f1;
+    height: 2px;
+    border-radius: 2px;
+  }
+}
+
+/* ─── Value badge ─────────────────────────────────────────── */
+.val {
+  font-size: 11px;
+  font-weight: 500;
+  color: #6b6660;
+  min-width: 34px;
+  text-align: right;
+  white-space: nowrap;
+  flex-shrink: 0;
+}

@@ -1,29 +1,43 @@
+/* === Global theme overrides for easy-email-extensions === */
+
+/* Light mode: override Arco primary color with indigo */
+:root {
+  --primary-1: 237, 233, 254;   /* #ede9fe */
+  --primary-2: 221, 214, 254;   /* #ddd6fe */
+  --primary-3: 196, 181, 253;   /* #c4b5fd */
+  --primary-4: 167, 139, 250;   /* #a78bfa */
+  --primary-5: 139, 92, 246;    /* #8b5cf6 */
+  --primary-6: 99, 102, 241;    /* #6366f1 */
+  --primary-7: 79, 70, 229;     /* #4f46e5 */
+}
+
 [arco-theme="dark"] {
   .easy-email-editor-tabWrapper {
     background-color: var(--color-bg-3);
+    border-color: rgba(255, 255, 255, 0.08);
   }
   .arco-layout {
     background-color: var(--color-bg-3);
   }
   .easy-email-editor-button {
-    background-color: var(--color-secondary);
+    background-color: rgba(255, 255, 255, 0.06);
     color: var(--color-text-2);
-    border: 1px solid transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
   }
   .easy-email-editor-button:hover {
-    border-color: var(--color-neutral-4);
-    color: var(--color-text-2);
-    background-color: var(--color-fill-3);
+    border-color: #6366f1;
+    color: #a5b4fc;
+    background-color: rgba(99, 102, 241, 0.12);
   }
-
   .easy-email-editor-button[disabled] {
-    background-color: var(--color-secondary);
-    color: var(--color-text-2);
+    background-color: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.25);
     border: 1px solid transparent;
   }
   .easy-email-editor-button[disabled]:hover {
-    background-color: var(--color-secondary);
-    color: var(--color-text-2);
+    background-color: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.25);
     border: 1px solid transparent;
   }
 }

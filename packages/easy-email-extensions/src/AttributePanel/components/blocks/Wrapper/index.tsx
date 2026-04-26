@@ -49,7 +49,7 @@ export function Wrapper() {
               inline
             />
             <TextField
-              label={t('Background border radius')}
+              label={t('Radius')}
               name={`${focusIdx}.attributes.border-radius`}
               inline
             />

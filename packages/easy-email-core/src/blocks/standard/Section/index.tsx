@@ -41,6 +41,7 @@ export const Section = createBlock<ISection>({
       },
       attributes: {
         padding: '20px 0px 20px 0px',
+        'background-color': '#ffffff',
         'background-repeat': 'repeat',
         'background-size': 'auto',
         'background-position': 'top center',

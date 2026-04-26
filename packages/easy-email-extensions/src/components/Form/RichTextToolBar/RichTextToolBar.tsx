@@ -23,7 +23,7 @@ export function RichTextToolBar(props: { onChange: (s: string) => void }) {
             id={RICH_TEXT_BAR_ID}
             style={{
               transform: 'translate(0,0)',
-              padding: '4px 8px',
+              padding: '5px 10px',
               boxSizing: 'border-box',
               position: 'absolute',
               left: 8,
@@ -35,7 +35,9 @@ export function RichTextToolBar(props: { onChange: (s: string) => void }) {
             <div
               style={{
                 position: 'absolute',
-                backgroundColor: '#41444d',
+                background: '#ffffff',
+                boxShadow: '0 2px 12px rgba(26,24,20,0.12)',
+                borderBottom: '1px solid rgba(26,24,20,0.07)',
                 height: '100%',
                 width: '100%',
                 left: 0,

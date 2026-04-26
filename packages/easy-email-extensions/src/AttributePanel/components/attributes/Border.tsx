@@ -59,7 +59,7 @@ export function Border() {
           span={11}
         >
           <SliderField
-            label={t('Border radius')}
+            label={t('Radius')}
             name={`${focusIdx}.attributes.border-radius`}
             value_type='number'
             config={pixelAdapter}

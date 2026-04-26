@@ -1,7 +1,6 @@
 import React, { useCallback } from 'react';
 
 import { Menu, Popover } from '@arco-design/web-react';
-import { ToolItem } from '../ToolItem';
 import { IconFont } from '@go-mailer/easy-email-editor';
 import styleText from '../../styles/ToolsPopover.css?inline';
 import { usePersonalization } from '@extensions/hooks/usePersonalization';
@@ -28,11 +27,13 @@ export function Personalization(props: FontFamilyProps) {
     setVisible(v);
   }, []);
 
+  if (!personalizations || personalizations.length === 0) return null;
+
   return (
     <Popover
       trigger='click'
       color='#fff'
-      position='left'
+      position='bottom'
       className='easy-email-extensions-Tools-Popover'
       popupVisible={visible}
       onVisibleChange={onVisibleChange}
@@ -41,20 +42,33 @@ export function Personalization(props: FontFamilyProps) {
           <style>{styleText}</style>
           <div
             style={{
-              maxWidth: 200,
+              minWidth: 180,
+              maxWidth: 240,
               maxHeight: 350,
               overflowY: 'auto',
               overflowX: 'hidden',
             }}
           >
+            <div
+              style={{
+                padding: '8px 12px 4px',
+                fontSize: 10,
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                letterSpacing: '0.07em',
+                color: '#9d9791',
+              }}
+            >
+              {t('Personalization')}
+            </div>
             <Menu
               onClickMenuItem={onChange}
               selectedKeys={[]}
-              style={{ border: 'none', padding: 0 }}
+              style={{ border: 'none', padding: '0 0 4px' }}
             >
               {personalizations.map(item => (
                 <Menu.Item
-                  style={{ lineHeight: '30px', height: 30 }}
+                  style={{ lineHeight: '32px', height: 32, fontSize: 13 }}
                   key={item.value}
                 >
                   {item.label}
@@ -66,10 +80,32 @@ export function Personalization(props: FontFamilyProps) {
       }
       getPopupContainer={props.getPopupContainer}
     >
-      <ToolItem
-        title={t('Add Message Personalization')}
-        icon={<IconFont iconName='icon-personalization' />}
-      />
+      <button
+        className='easy-email-extensions-emailToolItem'
+        style={{
+          width: 'auto',
+          padding: '0 10px',
+          gap: 5,
+          fontSize: 12,
+          fontWeight: 600,
+          color: '#6366f1',
+          borderRadius: 6,
+          background: 'rgba(99,102,241,0.08)',
+          border: '1px solid rgba(99,102,241,0.2)',
+          height: 26,
+          display: 'inline-flex',
+          alignItems: 'center',
+          cursor: 'pointer',
+          whiteSpace: 'nowrap',
+        }}
+        title={t('Add personalization')}
+      >
+        <IconFont
+          iconName='icon-personalization'
+          style={{ fontSize: 12 }}
+        />
+        {t('Personalize')}
+      </button>
     </Popover>
   );
 }

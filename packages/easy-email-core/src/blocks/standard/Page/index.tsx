@@ -63,7 +63,6 @@ export const Page = createBlock<IPage>({
         },
       },
       attributes: {
-        'background-color': '#efeeea',
         width: '600px',
       },
       children: [Wrapper.create()],

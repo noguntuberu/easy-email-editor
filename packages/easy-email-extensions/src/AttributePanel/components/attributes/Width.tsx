@@ -4,11 +4,12 @@ import { useFocusIdx, useBlock } from '@go-mailer/easy-email-editor';
 import { BasicType, getParentByIdx } from '@go-mailer/easy-email-core';
 import { InputWithUnitProps } from '@extensions/components/Form/InputWithUnit';
 import { UseFieldConfig } from 'react-final-form';
+import { percentAdapter } from '../adapter';
 
 export function Width({
   inline = false,
   unitOptions,
-  config,
+  config = percentAdapter,
 }: {
   inline?: boolean;
   unitOptions?: InputWithUnitProps['unitOptions'];
@@ -38,6 +39,8 @@ export function Width({
       name={`${focusIdx}.attributes.width`}
       value_type='number'
       config={config}
+      max={100}
+      percentMode
     />
   );
 }

@@ -59,7 +59,7 @@ export function FontWeight({ name }: { name?: string }) {
   return useMemo(() => {
     return (
       <SelectField
-        label={t('Font weight')}
+        label={t('Weight')}
         name={name || `${focusIdx}.attributes.font-weight`}
         options={options}
       />

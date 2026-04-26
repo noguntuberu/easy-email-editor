@@ -47,7 +47,7 @@ export function TextDecoration({ name }: { name?: string }) {
   return useMemo(() => {
     return (
       <SelectField
-        label={t('Text decoration')}
+        label={t('Decoration')}
         name={name || `${focusIdx}.attributes.text-decoration`}
         options={options}
       />

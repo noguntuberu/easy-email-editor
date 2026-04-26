@@ -3,10 +3,10 @@ import { Padding } from '@extensions/AttributePanel/components/attributes/Paddin
 import {
   ColorPickerField,
   ImageUploaderField,
+  InputWithUnitField,
   SwitchField,
   TextField,
 } from '@extensions/components/Form';
-import { Width } from '@extensions/AttributePanel/components/attributes/Width';
 import { Height } from '@extensions/AttributePanel/components/attributes/Height';
 import { Link } from '@extensions/AttributePanel/components/attributes/Link';
 import { Align } from '@extensions/AttributePanel/components/attributes/Align';
@@ -16,7 +16,7 @@ import { Collapse, Grid, Space } from '@arco-design/web-react';
 import { Border } from '@extensions/AttributePanel/components/attributes/Border';
 import { Stack, useEditorProps, useFocusIdx } from '@go-mailer/easy-email-editor';
 import { CollapseWrapper } from '../../attributes/CollapseWrapper';
-import { imageHeightAdapter, pixelAdapter } from '../../adapter';
+import { imageHeightAdapter } from '../../adapter';
 
 const fullWidthOnMobileAdapter = {
   format(obj: any) {
@@ -54,7 +54,7 @@ export function Image() {
               uploadHandler={onUploadImage}
             />
             <ColorPickerField
-              label={t('Background color')}
+              label={t('Color')}
               name={`${focusIdx}.attributes.container-background-color`}
               inline
             />
@@ -73,7 +73,11 @@ export function Image() {
           <Space direction='vertical'>
             <Grid.Row>
               <Grid.Col span={11}>
-                <Width config={pixelAdapter} />
+                <InputWithUnitField
+                  label={t('Width')}
+                  name={`${focusIdx}.attributes.width`}
+                  unitOptions='default'
+                />
               </Grid.Col>
               <Grid.Col
                 offset={1}

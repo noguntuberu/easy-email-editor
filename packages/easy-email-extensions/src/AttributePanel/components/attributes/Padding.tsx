@@ -117,7 +117,7 @@ export function Padding(props: PaddingProps = {}) {
                   <SliderField
                     min={0}
                     max={100}
-                    label={t('Top (px)')}
+                    label={t('Top')}
                     name='top'
                     autoComplete='off'
                     value_type='number'
@@ -131,7 +131,7 @@ export function Padding(props: PaddingProps = {}) {
                   <SliderField
                     min={0}
                     max={100}
-                    label={t('Left (px)')}
+                    label={t('Left')}
                     name='left'
                     autoComplete='off'
                     value_type='number'
@@ -145,7 +145,7 @@ export function Padding(props: PaddingProps = {}) {
                   <SliderField
                     min={0}
                     max={100}
-                    label={t('Bottom (px)')}
+                    label={t('Bottom')}
                     name='bottom'
                     value_type='number'
                     config={sliderAdapter}
@@ -159,7 +159,7 @@ export function Padding(props: PaddingProps = {}) {
                   <SliderField
                     min={0}
                     max={100}
-                    label={t('Right (px)')}
+                    label={t('Right')}
                     name='right'
                     autoComplete='off'
                     value_type='number'

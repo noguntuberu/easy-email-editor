@@ -7,7 +7,7 @@ export function LetterSpacing({ name }: { name?: string }) {
 
   return (
     <InputWithUnitField
-      label={t('Letter spacing')}
+      label={t('Spacing')}
       name={name || `${focusIdx}.attributes.letter-spacing`}
     />
   );

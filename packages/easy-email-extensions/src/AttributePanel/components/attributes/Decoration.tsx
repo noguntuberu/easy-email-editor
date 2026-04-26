@@ -19,7 +19,7 @@ export function Decoration() {
           Decoration
         </TextStyle>
         <TextField
-          label={t('Border radius')}
+          label={t('Radius')}
           name={`${focusIdx}.attributes.borderRadius`}
           inline
         />

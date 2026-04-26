@@ -8,6 +8,7 @@
 }
 #easy-email-editor {
   box-sizing: border-box;
+  background: #f8fafc;
   * {
     box-sizing: border-box;
   }
@@ -19,12 +20,21 @@
   overflow: overlay !important;
   &::-webkit-scrollbar {
     -webkit-appearance: none;
-    width: 8px !important;
+    width: 6px !important;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
   }
 
   &::-webkit-scrollbar-thumb {
-    background-color: rgba(0, 0, 0, 0.5);
-    box-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
-    -webkit-box-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+    background-color: rgba(99, 102, 241, 0.25);
+    border-radius: 99px;
+    box-shadow: none;
+    -webkit-box-shadow: none;
+
+    &:hover {
+      background-color: rgba(99, 102, 241, 0.45);
+    }
   }
 }
