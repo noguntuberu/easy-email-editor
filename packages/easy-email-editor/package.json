@@ -2,7 +2,7 @@
   "name": "@go-mailer/easy-email-editor",
   "license": "MIT",
   "description": "Email editor",
-  "version": "5.0.6",
+  "version": "5.0.7",
   "author": "noguntuberu",
   "repository": {
     "type": "git",
