@@ -14,7 +14,7 @@ import { Align } from '@extensions/AttributePanel/components/attributes/Align';
 import { AttributesPanelWrapper } from '@extensions/AttributePanel/components/attributes/AttributesPanelWrapper';
 import { Collapse, Grid, Space } from '@arco-design/web-react';
 import { Border } from '@extensions/AttributePanel/components/attributes/Border';
-import { Stack, useEditorProps, useFocusIdx } from '@go-mailer/easy-email-editor';
+import { Stack, useBlock, useEditorProps, useFocusIdx } from '@go-mailer/easy-email-editor';
 import { CollapseWrapper } from '../../attributes/CollapseWrapper';
 import { imageHeightAdapter } from '../../adapter';
 
@@ -32,6 +32,16 @@ const fullWidthOnMobileAdapter = {
 export function Image() {
   const { focusIdx } = useFocusIdx();
   const { onUploadImage } = useEditorProps();
+  const { focusBlock, change } = useBlock();
+
+  const src = focusBlock?.attributes?.src;
+  const prevSrcRef = React.useRef(src);
+  React.useEffect(() => {
+    if (src && src !== prevSrcRef.current) {
+      change(`${focusIdx}.attributes.height`, 'auto');
+    }
+    prevSrcRef.current = src;
+  }, [src, focusIdx, change]);
 
   return (
     <AttributesPanelWrapper style={{ padding: 0 }}>

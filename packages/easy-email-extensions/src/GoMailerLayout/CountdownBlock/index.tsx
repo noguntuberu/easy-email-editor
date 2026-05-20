@@ -12,6 +12,8 @@ const { Image } = components;
 
 export const CountdownBlockType = 'go-mailer-countdown';
 
+export const COUNTDOWN_API_URL = 'http://localhost:4010/images/countdown';
+
 export type ICountdownBlock = IBlockData<
   {
     endDate: string;
@@ -24,34 +26,30 @@ export type ICountdownBlock = IBlockData<
     height: string;
     link: string;
     'container-background-color': string;
+    /** Cached GIF URL returned by the countdown API — used in the render. */
+    gifUrl: string;
   },
   Record<string, never>
 >;
 
-/** Build the Sendtric animated GIF URL from block attributes. */
-export function buildCountdownUrl(attrs: ICountdownBlock['attributes']): string {
-  const { endDate, timezone, backgroundColor, textColor, fontSize, format } = attrs;
-  if (!endDate) return '';
-
-  const d = new Date(endDate);
-  if (isNaN(d.getTime())) return '';
-
-  const params = new URLSearchParams({
-    language: 'en',
-    timezone,
-    year: String(d.getFullYear()),
-    month: String(d.getMonth() + 1),
-    day: String(d.getDate()),
-    hour: String(d.getHours()),
-    minute: String(d.getMinutes()),
-    second: String(d.getSeconds()),
-    textcolor: textColor.replace('#', ''),
-    bg: backgroundColor.replace('#', ''),
-    size: String(fontSize),
-    format,
+/** POST to the countdown API and return the GIF URL. */
+export async function fetchCountdownGif(endDate: string): Promise<string> {
+  const res = await fetch(COUNTDOWN_API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ end_date: endDate }),
   });
-
-  return `https://www.sendtric.com/countdown/image?${params.toString()}`;
+  if (!res.ok) throw new Error(`Countdown API error ${res.status}`);
+  const ct = res.headers.get('content-type') || '';
+  if (ct.includes('application/json')) {
+    const json = await res.json();
+    return json.location ?? json.url ?? json;
+  }
+  if (ct.startsWith('image/')) {
+    const blob = await res.blob();
+    return URL.createObjectURL(blob);
+  }
+  return res.text();
 }
 
 function defaultEndDate(): string {
@@ -92,6 +90,7 @@ export const CountdownBlock = createCustomBlock<ICountdownBlock>({
         height: '100px',
         link: '',
         'container-background-color': '#ffffff',
+        gifUrl: '',
       },
       children: [],
     };
@@ -99,11 +98,9 @@ export const CountdownBlock = createCustomBlock<ICountdownBlock>({
   },
   render: ({ data, idx, mode }) => {
     const attrs = data.attributes;
-    // In the canvas always show the placeholder — the live Sendtric GIF requires
-    // a network request that may not resolve in the editor environment, which
-    // would leave the block invisible and unclickable.
-    const effectiveSrc =
-      mode === 'testing' ? COUNTDOWN_PLACEHOLDER_SRC : (buildCountdownUrl(attrs) || '');
+    // gifUrl is stored by the panel after POSTing to the countdown API.
+    // Fall back to the placeholder only when no GIF has been fetched yet.
+    const effectiveSrc = attrs.gifUrl || COUNTDOWN_PLACEHOLDER_SRC;
 
     return (
       <Image

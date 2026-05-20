@@ -290,13 +290,7 @@ const SvgAccordion = () => (
     />
   </svg>
 );
-const SvgCountdown = () => (
-  <svg width='18' height='18' viewBox='0 0 18 18' fill='none'>
-    <circle cx='9' cy='10' r='6.5' stroke='currentColor' strokeWidth='1.4' />
-    <path d='M9 7v3.5l2.5 1.5' stroke='currentColor' strokeWidth='1.4' strokeLinecap='round' strokeLinejoin='round' />
-    <path d='M6.5 2.5h5' stroke='currentColor' strokeWidth='1.4' strokeLinecap='round' />
-  </svg>
-);
+
 const SvgVideo = () => (
   <svg
     width='18'
@@ -385,7 +379,6 @@ const SVG_ICON_MAP: Record<string, React.FC> = {
   [BasicType.SECTION]: SvgSection,
   [AdvancedType.SECTION]: SvgSection,
   'go-mailer-video': SvgVideo,
-  'go-mailer-countdown': SvgCountdown,
 };
 
 function BlockSvgIcon({ type }: { type: string }) {

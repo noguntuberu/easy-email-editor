@@ -21,8 +21,6 @@ import styles from './index.module.scss';
 import { presetBlocks } from './PresetBlocks';
 import { VideoBlock, VideoBlockType } from './VideoBlock';
 import { VideoPanel } from './VideoBlock/Panel';
-import { CountdownBlock, CountdownBlockType } from './CountdownBlock';
-import { CountdownPanel } from './CountdownBlock/Panel';
 import { BlockAttributeConfigurationManager } from '../AttributePanel/utils/BlockAttributeConfigurationManager';
 
 // eslint-disable-next-line quotes
@@ -31,8 +29,6 @@ const FONT = "'Inter', 'DM Sans', -apple-system, sans-serif";
 // Register custom blocks once (idempotent — BlockManager checks for duplicates)
 BlockManager.registerBlocks({ [VideoBlockType]: VideoBlock });
 BlockAttributeConfigurationManager.add({ [VideoBlockType]: VideoPanel });
-BlockManager.registerBlocks({ [CountdownBlockType]: CountdownBlock });
-BlockAttributeConfigurationManager.add({ [CountdownBlockType]: CountdownPanel });
 
 const IcoEdit = () => (
   <svg
@@ -166,7 +162,6 @@ const defaultCategories: ExtensionProps['categories'] = [
       { type: AdvancedType.NAVBAR },
       { type: AdvancedType.ACCORDION },
       { type: VideoBlockType },
-      { type: CountdownBlockType },
     ],
   },
   {

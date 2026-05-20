@@ -33,6 +33,11 @@ export function ImageUploader(props: ImageUploaderProps) {
 
   const onChange = props.onChange;
 
+  // Keep a ref to the latest value so the BLOCK_CLICK handler always reads
+  // the current state, even if the effect hasn't re-run yet after an upload.
+  const valueRef = useRef(props.value);
+  valueRef.current = props.value;
+
   const onUpload = useCallback(() => {
     if (isUploading) {
       return Message.warning(t('Uploading...'));
@@ -63,11 +68,11 @@ export function ImageUploader(props: ImageUploaderProps) {
   useEffect(() => {
     if (!props.autoTrigger || !uploadHandlerRef.current) return;
     const handler = () => {
-      if (!props.value) onUpload();
+      if (!valueRef.current) onUpload();
     };
     EventManager.on(EventType.BLOCK_CLICK, handler);
     return () => EventManager.off(EventType.BLOCK_CLICK, handler);
-  }, [props.autoTrigger, props.value, onUpload]);
+  }, [props.autoTrigger, onUpload]);
 
   const onPaste = useCallback(
     async (e: React.ClipboardEvent<HTMLInputElement>) => {

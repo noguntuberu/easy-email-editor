@@ -1,5 +1,5 @@
-import React from 'react';
-import { useFocusIdx } from '@go-mailer/easy-email-editor';
+import React, { useEffect, useRef, useState } from 'react';
+import { useFocusIdx, useBlock } from '@go-mailer/easy-email-editor';
 import { AttributesPanelWrapper } from '../../AttributePanel/components/attributes/AttributesPanelWrapper';
 import { Width } from '../../AttributePanel/components/attributes/Width';
 import { Height } from '../../AttributePanel/components/attributes/Height';
@@ -8,6 +8,7 @@ import { CollapseWrapper } from '../../AttributePanel/components/attributes/Coll
 import { ColorPickerField, SelectField, TextField } from '../../components/Form';
 import { Collapse, Space } from '@arco-design/web-react';
 import { useField } from 'react-final-form';
+import { fetchCountdownGif } from './index';
 
 const TIMEZONE_OPTIONS = [
   'UTC',
@@ -65,12 +66,95 @@ function DateTimeField({ name }: { name: string }) {
   );
 }
 
+function CountdownPreview({ focusIdx }: { focusIdx: string }) {
+  const { focusBlock, change } = useBlock();
+  const endDate: string = focusBlock?.attributes?.endDate || '';
+  const cachedGifUrl: string = focusBlock?.attributes?.gifUrl || '';
+
+  const [previewUrl, setPreviewUrl] = useState(cachedGifUrl);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const abortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    if (!endDate) {
+      setPreviewUrl('');
+      return;
+    }
+    abortRef.current?.abort();
+    const ctrl = new AbortController();
+    abortRef.current = ctrl;
+    setLoading(true);
+    setError('');
+
+    fetchCountdownGif(endDate)
+      .then(url => {
+        if (ctrl.signal.aborted) return;
+        setPreviewUrl(url);
+        change(`${focusIdx}.attributes.gifUrl`, url);
+      })
+      .catch(err => {
+        if (ctrl.signal.aborted) return;
+        setError(err?.message || 'Failed to load countdown');
+      })
+      .finally(() => {
+        if (!ctrl.signal.aborted) setLoading(false);
+      });
+
+    return () => ctrl.abort();
+  }, [endDate]);
+
+  if (!endDate) {
+    return (
+      <div style={{ textAlign: 'center', color: '#b5b1ac', fontSize: 12, padding: '12px 0' }}>
+        Set a deadline to preview the countdown.
+      </div>
+    );
+  }
+
+  if (loading) {
+    return (
+      <div style={{ textAlign: 'center', color: '#b5b1ac', fontSize: 12, padding: '16px 0' }}>
+        Loading preview…
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div style={{ textAlign: 'center', color: '#dc2626', fontSize: 12, padding: '12px 0' }}>
+        {error}
+      </div>
+    );
+  }
+
+  if (!previewUrl) return null;
+
+  return (
+    <div style={{ width: '100%', borderRadius: 6, overflow: 'hidden', background: '#f4f2ef' }}>
+      <img
+        src={previewUrl}
+        alt='Countdown preview'
+        style={{ width: '100%', display: 'block' }}
+        key={previewUrl}
+      />
+    </div>
+  );
+}
+
 export function CountdownPanel() {
   const { focusIdx } = useFocusIdx();
 
   return (
     <AttributesPanelWrapper style={{ padding: 0 }}>
-      <CollapseWrapper defaultActiveKey={['schedule', 'style', 'dimension', 'link']}>
+      <CollapseWrapper defaultActiveKey={['preview', 'schedule', 'style', 'dimension', 'link']}>
+        <Collapse.Item
+          name='preview'
+          header={t('Preview')}
+        >
+          <CountdownPreview focusIdx={focusIdx} />
+        </Collapse.Item>
+
         <Collapse.Item
           name='schedule'
           header={t('Schedule')}

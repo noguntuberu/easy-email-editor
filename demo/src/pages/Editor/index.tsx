@@ -76,9 +76,13 @@ export default function Editor() {
     };
   }, [dispatch, id, userId]);
 
-  const onUploadImage = async (blob: Blob) => {
-    return services.common.uploadByQiniu(blob);
-  };
+  const onUploadImage = (blob: Blob): Promise<string> =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = () => reject(new Error('Failed to read image'));
+      reader.readAsDataURL(blob);
+    });
 
   const onExportMJML = (values: IEmailTemplate) => {
     const mjmlString = JsonToMjml({

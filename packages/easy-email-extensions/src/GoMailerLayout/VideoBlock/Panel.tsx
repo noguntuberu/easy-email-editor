@@ -1,5 +1,5 @@
 import React from 'react';
-import { useFocusIdx, useEditorProps, Stack } from '@go-mailer/easy-email-editor';
+import { useFocusIdx, useEditorProps, useBlock, Stack } from '@go-mailer/easy-email-editor';
 import { AttributesPanelWrapper } from '../../AttributePanel/components/attributes/AttributesPanelWrapper';
 import { ImageUploaderField, TextField } from '../../components/Form';
 import { Align } from '../../AttributePanel/components/attributes/Align';
@@ -12,6 +12,16 @@ import { CollapseWrapper } from '../../AttributePanel/components/attributes/Coll
 export function VideoPanel() {
   const { focusIdx } = useFocusIdx();
   const { onUploadImage } = useEditorProps();
+  const { focusBlock, change } = useBlock();
+
+  const src = focusBlock?.attributes?.src;
+  const prevSrcRef = React.useRef(src);
+  React.useEffect(() => {
+    if (src && src !== prevSrcRef.current) {
+      change(`${focusIdx}.attributes.height`, 'auto');
+    }
+    prevSrcRef.current = src;
+  }, [src, focusIdx, change]);
 
   return (
     <AttributesPanelWrapper style={{ padding: 0 }}>

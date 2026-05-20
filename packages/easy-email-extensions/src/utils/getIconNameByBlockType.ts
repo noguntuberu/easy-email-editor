@@ -1,6 +1,5 @@
 import { BasicType, AdvancedType } from '@go-mailer/easy-email-core';
 import { VideoBlockType } from '../GoMailerLayout/VideoBlock';
-import { CountdownBlockType } from '../GoMailerLayout/CountdownBlock';
 import { get } from 'lodash';
 
 let iconsMap = {
@@ -37,7 +36,6 @@ let iconsMap = {
   [AdvancedType.HERO]: 'icon-hero',
 
   [VideoBlockType]: 'icon-img',
-  [CountdownBlockType]: 'icon-number',
 };
 
 export function getIconNameByBlockType(type: string) {
