@@ -2,6 +2,10 @@
 .stage {
   display: flex;
   width: 100%;
+  // Real minimum: 2 × (240px panel + 32px margins) + 400px canvas ≈ 944px.
+  // We set 1024px to give the canvas a comfortable floor and support 125%
+  // browser zoom on 1280px physical screens (1280 / 1.25 = 1024 CSS px).
+  min-width: 1024px;
   background-color: #e8e4e0;
   background-image: radial-gradient(circle, rgba(26, 24, 20, 0.14) 1px, transparent 1px);
   background-size: 22px 22px;
@@ -13,7 +17,7 @@
 
 /* ─── Left blocks panel (floating, always visible) ───────── */
 .blocksPanel {
-  width: 330px;
+  width: clamp(240px, 20vw, 300px);
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
@@ -62,7 +66,7 @@
       font-weight: 700 !important;
       text-transform: uppercase !important;
       letter-spacing: 0.08em !important;
-      color: #b5b1ac !important;
+      color: #6b6660 !important;
       background: transparent !important;
       border-left: none !important;
       border-right: none !important;
@@ -91,7 +95,7 @@
         transform: translateY(-50%);
         font-size: 14px;
         font-weight: 400;
-        color: #b5b1ac;
+        color: #6b6660;
         line-height: 1;
       }
     }
@@ -110,7 +114,10 @@
 /* ─── Canvas ─────────────────────────────────────────────── */
 .canvasWrap {
   flex: 1;
-  min-width: 0;
+  // Never let the canvas collapse below a usable width.
+  // With both side panels open (2 × ~350px) at the 1278px minimum
+  // stage width, the canvas still gets ≈ 570px.
+  min-width: 400px;
   align-self: stretch;
   padding: 0 12px 0 0;
   position: relative;
@@ -137,9 +144,8 @@
       }
     }
 
-    /* Email "paper" — card shadow so the email floats above the grid */
+    /* Email "paper" — card shadow so the email floats above the grid. */
     .shadow-container > div {
-      border-radius: 6px;
       box-shadow:
         0 4px 12px rgba(26, 24, 20, 0.14),
         0 20px 60px rgba(26, 24, 20, 0.22),
@@ -195,17 +201,21 @@
   margin: 16px 0 16px 0;
 
   &.open {
-    width: 330px;
+    width: clamp(240px, 20vw, 300px);
     margin: 16px 16px 16px 0;
     border-radius: 16px;
-    box-shadow: 0 4px 24px rgba(26, 24, 20, 0.10);
-    overflow: visible;
+    // Keep overflow hidden so the inner card never bleeds outside the
+    // animated width. The border-radius on configPanelInner handles
+    // clipping the content; the box-shadow is on this outer element
+    // and still renders correctly with overflow: hidden.
+    overflow: hidden;
 
     .configPanelInner {
       border-radius: 16px;
       background: #ffffff;
       display: flex;
       flex-direction: column;
+      box-shadow: 0 4px 24px rgba(26, 24, 20, 0.10);
       // height is set via inline style (containerHeight - 32px)
       overflow: hidden;
     }
@@ -213,7 +223,7 @@
 }
 
 .configPanelInner {
-  width: 330px;
+  width: clamp(240px, 20vw, 300px);
   display: flex;
   flex-direction: column;
 }
@@ -294,7 +304,7 @@
       font-weight: 700 !important;
       text-transform: uppercase !important;
       letter-spacing: 0.08em !important;
-      color: #b5b1ac !important;
+      color: #6b6660 !important;
       background: transparent !important;
       width: 100% !important;
       box-sizing: border-box !important;
@@ -316,7 +326,7 @@
         transform: translateY(-50%);
         font-size: 14px;
         font-weight: 400;
-        color: #b5b1ac;
+        color: #6b6660;
         line-height: 1;
       }
     }
@@ -329,13 +339,28 @@
       padding: 12px 16px 16px !important;
     }
 
+    /* arco-space is inline-flex by default, so children with width:100% have
+       nothing to anchor against. Force vertical stacks to fill the panel.
+       Also zero out the gap — arco-form-item margin-bottom is the single
+       source of spacing so items are evenly spaced regardless of wrapping. */
+    .arco-space-vertical {
+      width: 100% !important;
+      gap: 0 !important;
+    }
+
     /* ── Form items ── */
     .arco-form-item {
       margin-bottom: 10px !important;
+      max-width: 100% !important;
     }
 
     .arco-form-item:last-child {
       margin-bottom: 0 !important;
+    }
+
+    .arco-form-item-wrapper {
+      min-width: 0 !important;
+      overflow: hidden !important;
     }
 
     .arco-form-label-item {

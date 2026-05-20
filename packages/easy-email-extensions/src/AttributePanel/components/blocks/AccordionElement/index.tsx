@@ -10,7 +10,7 @@ export function AccordionElement() {
   const { focusIdx } = useFocusIdx();
   return (
     <AttributesPanelWrapper>
-      <Collapse defaultActiveKey={['0', '1', '2']}>
+      <Collapse defaultActiveKey={['0']}>
         <Collapse.Item
           name='0'
           header={t('Setting')}

@@ -5,6 +5,7 @@ import { getBlockNodeByChildEle } from '@/utils/getBlockNodeByChildEle';
 import { useBlock } from '@/hooks/useBlock';
 import { getDirectionPosition } from '@/utils/getDirectionPosition';
 import { useFocusIdx } from './useFocusIdx';
+import { EventManager, EventType } from '@/utils/EventManager';
 import { useDataTransfer } from './useDataTransfer';
 import { useHoverIdx } from './useHoverIdx';
 import { getInsertPosition } from '@/utils/getInsertPosition';
@@ -45,6 +46,7 @@ export function useDropBlock() {
           if (!target) return;
           const idx = getNodeIdxFromClassName(target.classList)!;
           setFocusIdx(idx);
+          EventManager.exec(EventType.BLOCK_CLICK, idx);
           // scrollBlockEleIntoView({ idx });
         }
       };
@@ -127,7 +129,8 @@ export function useDropBlock() {
         }
         if (!lastDragover.valid) {
           setDirection('');
-          setHoverIdx('');
+          // Keep hoverIdx so HoverTooltip can show the incompatibility message.
+          // Clearing parentIdx signals that this is an invalid drop target.
           setDataTransfer((dataTransfer: any) => {
             return {
               ...dataTransfer,

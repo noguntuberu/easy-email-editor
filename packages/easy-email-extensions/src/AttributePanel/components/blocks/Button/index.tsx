@@ -80,10 +80,7 @@ export function Button() {
         >
           <Grid.Row>
             <Grid.Col>
-              <Width
-                unitOptions='percent'
-                config={percentAdapter}
-              />
+              <Width config={percentAdapter} />
             </Grid.Col>
           </Grid.Row>
           <Space size='medium' />

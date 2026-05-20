@@ -290,6 +290,13 @@ const SvgAccordion = () => (
     />
   </svg>
 );
+const SvgCountdown = () => (
+  <svg width='18' height='18' viewBox='0 0 18 18' fill='none'>
+    <circle cx='9' cy='10' r='6.5' stroke='currentColor' strokeWidth='1.4' />
+    <path d='M9 7v3.5l2.5 1.5' stroke='currentColor' strokeWidth='1.4' strokeLinecap='round' strokeLinejoin='round' />
+    <path d='M6.5 2.5h5' stroke='currentColor' strokeWidth='1.4' strokeLinecap='round' />
+  </svg>
+);
 const SvgVideo = () => (
   <svg
     width='18'
@@ -378,6 +385,7 @@ const SVG_ICON_MAP: Record<string, React.FC> = {
   [BasicType.SECTION]: SvgSection,
   [AdvancedType.SECTION]: SvgSection,
   'go-mailer-video': SvgVideo,
+  'go-mailer-countdown': SvgCountdown,
 };
 
 function BlockSvgIcon({ type }: { type: string }) {
@@ -497,14 +505,10 @@ function LayoutItem({ columns, title }: { columns: string[][]; title: string }) 
   const [visible, setVisible] = useState(false);
 
   return (
-    <div>
+    <div className={styles.layoutGroup}>
       <p
+        className={styles.layoutGroupTitle}
         onClick={() => setVisible(v => !v)}
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          cursor: 'pointer',
-        }}
       >
         <span>{title}</span>
         {columns.length > 1 && (
@@ -534,43 +538,22 @@ function LayoutItem({ columns, title }: { columns: string[][]; title: string }) 
             style={{
               height: hide ? 0 : undefined,
               overflow: 'hidden',
-              marginBottom: hide ? 0 : 20,
+              marginBottom: hide ? 0 : undefined,
             }}
           >
             <BlockAvatarWrapper
               type={AdvancedType.SECTION}
               payload={payload}
             >
-              <div
-                style={{
-                  border: '1px solid rgb(229, 229, 229)',
-                  width: '100%',
-                  padding: 10,
-                }}
-              >
-                <div
-                  style={{
-                    height: 16,
-                    border: '1px solid rgb(85, 85, 85)',
-                    borderRadius: 3,
-                    display: 'flex',
-                  }}
-                >
-                  {item.map((column, index) => {
-                    return (
-                      <div
-                        key={index}
-                        style={{
-                          borderRight:
-                            index === item.length - 1
-                              ? undefined
-                              : '1px solid rgb(85, 85, 85)',
-                          height: '100%',
-                          width: column,
-                        }}
-                      />
-                    );
-                  })}
+              <div className={styles.layoutItem}>
+                <div className={styles.layoutColumns}>
+                  {item.map((column, index) => (
+                    <div
+                      key={index}
+                      className={styles.layoutColumn}
+                      style={{ width: column }}
+                    />
+                  ))}
                 </div>
               </div>
             </BlockAvatarWrapper>

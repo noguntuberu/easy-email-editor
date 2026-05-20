@@ -6,6 +6,19 @@ import { merge } from 'lodash';
 import { t } from '@core/utils';
 import { BasicBlock } from '@core/components/BasicBlock';
 
+const IMAGE_PLACEHOLDER_SRC = `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="100" viewBox="0 0 600 100">
+    <rect width="600" height="100" fill="#f4f2ef"/>
+    <rect x="1" y="1" width="598" height="98" rx="4" fill="none" stroke="#dedad6" stroke-width="1.5" stroke-dasharray="8 4"/>
+    <g transform="translate(286,29)">
+      <rect width="28" height="22" rx="3" fill="none" stroke="#c8c4c0" stroke-width="1.5"/>
+      <circle cx="8" cy="7" r="3" fill="#c8c4c0"/>
+      <path d="M0 17 L9 11 L15 15 L20 9 L28 16 L28 22 L0 22Z" fill="#dedad6"/>
+    </g>
+    <text x="300" y="67" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="500" fill="#b5b1ac">Click to add image</text>
+  </svg>`
+)}`;
+
 export type IImage = IBlockData<{
   alt?: string;
   src?: string;
@@ -35,11 +48,11 @@ export const Image: IBlock<IImage> = createBlock({
       },
       attributes: {
         align: 'center',
-        height: 'auto',
+        height: '100px',
         padding: '10px 25px 10px 25px',
-        src: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNjAwIDQwMCI+PHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNlOGU0ZTAiLz48cmVjdCB4PSIyMTUiIHk9IjEyNSIgd2lkdGg9IjE3MCIgaGVpZ2h0PSIxNTAiIHJ4PSIxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzhjNGMwIiBzdHJva2Utd2lkdGg9IjQiLz48Y2lyY2xlIGN4PSIyNTgiIGN5PSIxNjgiIHI9IjIwIiBmaWxsPSIjYzhjNGMwIi8+PHBhdGggZD0iTTIxNSAyNDAgTDI2OCAxOTIgTDMwOCAyMjIgTDM0NSAxOTggTDM4NSAyNDBaIiBmaWxsPSIjZDBjY2M4Ii8+PHRleHQgeD0iMzAwIiB5PSIzMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmaWxsPSIjYjhiNGIwIj5BZGQgYW4gaW1hZ2U8L3RleHQ+PC9zdmc+',
+        src: '',
         'container-background-color': '#ffffff',
-        width: '200px',
+        width: '600px',
       },
       children: [],
     };
@@ -47,9 +60,18 @@ export const Image: IBlock<IImage> = createBlock({
   },
   validParentType: [BasicType.COLUMN, BasicType.HERO],
   render(params) {
+    const src = params.data.attributes.src;
+    const effectiveSrc =
+      params.mode === 'testing' && !src ? IMAGE_PLACEHOLDER_SRC : src;
     return (
       <BasicBlock
-        params={params}
+        params={{
+          ...params,
+          data: {
+            ...params.data,
+            attributes: { ...params.data.attributes, src: effectiveSrc },
+          },
+        }}
         tag='mj-image'
       />
     );

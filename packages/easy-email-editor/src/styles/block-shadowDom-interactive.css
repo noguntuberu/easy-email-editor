@@ -3,22 +3,32 @@
 }
 
 [data-dashed='true'] .email-block {
-  outline: 2px dashed rgba(170, 170, 170, 0.7);
-  outline-offset: -2px;
+  outline: 3px dashed rgba(170, 170, 170, 0.7);
+  outline-offset: -3px;
 }
 
 [data-dashed='true'] .email-block:hover {
-  outline: 2px dashed rgba(99, 102, 241, 0.6);
-  outline-offset: -2px;
+  outline: 3px dashed rgba(99, 102, 241, 0.6);
+  outline-offset: -3px;
+}
+
+/* Body carries the same background-color as .node-type-page (MJML sets both).
+   Stripping it here ensures the outer body never bleeds past the card's border-radius. */
+body {
+  background-color: transparent !important;
 }
 
 .node-type-page {
-  min-height: 100%;
-  padding-bottom: 100px;
+  border-radius: 15px;
+  padding: 20px 0;
+  position: relative;
+  outline: 3px dashed rgba(26, 24, 20, 0.22);
+  outline-offset: -2px;
 }
 .node-type-page * {
   user-select: none;
 }
+
 
 :not(.email-block) {
   -webkit-user-drag: none;

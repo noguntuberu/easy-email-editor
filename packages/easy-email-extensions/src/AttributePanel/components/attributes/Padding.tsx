@@ -4,12 +4,10 @@ import {
   useFocusIdx,
   Stack,
   useBlock,
-  TextStyle,
-  IconFont,
 } from '@go-mailer/easy-email-editor';
 import { createBlockDataByType } from '@go-mailer/easy-email-core';
 import { Form, useFormState } from 'react-final-form';
-import { Button, Grid, Space, Tooltip } from '@arco-design/web-react';
+import { Grid } from '@arco-design/web-react';
 import { get } from 'lodash';
 import { sliderAdapter } from '../adapter';
 
@@ -20,7 +18,7 @@ export interface PaddingProps {
   showResetAll?: boolean;
 }
 export function Padding(props: PaddingProps = {}) {
-  const { title = t('Padding'), attributeName = 'padding', name, showResetAll } = props;
+  const { title = t('Padding'), attributeName = 'padding', name } = props;
   const { focusBlock, change, values } = useBlock();
   const { focusIdx } = useFocusIdx();
 
@@ -72,13 +70,6 @@ export function Padding(props: PaddingProps = {}) {
     },
     [name, change, focusIdx, attributeName],
   );
-  const onResetPadding = useCallback(() => {
-    if (name) {
-      change(name, '0px 0px 0px 0px');
-    } else {
-      change(focusIdx + `.attributes[${attributeName}]`, '0px 0px 0px 0px');
-    }
-  }, [name, change, focusIdx, attributeName]);
 
   return (
     <Form<{ top: string; right: string; left: string; bottom: string }>
@@ -94,23 +85,9 @@ export function Padding(props: PaddingProps = {}) {
               vertical
               spacing='extraTight'
             >
-              <Space align='center'>
-                <TextStyle variation='strong'>{title}</TextStyle>
-                {showResetAll && (
-                  <Tooltip content='Remove all padding'>
-                    <Button
-                      onClick={onResetPadding}
-                      size='mini'
-                      icon={
-                        <IconFont
-                          iconName='icon-remove'
-                          size={12}
-                        />
-                      }
-                    />
-                  </Tooltip>
-                )}
-              </Space>
+              <span style={{ fontSize: 11, fontWeight: 500, color: '#6b6660', fontFamily: 'Inter, DM Sans, sans-serif', letterSpacing: '0.01em' }}>
+                {title}
+              </span>
 
               <Grid.Row>
                 <Grid.Col span={11}>

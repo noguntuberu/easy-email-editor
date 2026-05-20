@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { TextField } from '../../../components/Form';
-import { useFocusIdx, Stack, TextStyle } from '@go-mailer/easy-email-editor';
+import { useFocusIdx, Stack } from '@go-mailer/easy-email-editor';
 
 export function Margin() {
   const { focusIdx } = useFocusIdx();
@@ -11,7 +11,9 @@ export function Margin() {
         vertical
         spacing='extraTight'
       >
-        <TextStyle size='large'>{t('Margin')}</TextStyle>
+        <span style={{ fontSize: 11, fontWeight: 500, color: '#6b6660', fontFamily: 'Inter, DM Sans, sans-serif', letterSpacing: '0.01em' }}>
+          {t('Margin')}
+        </span>
         <Stack wrap={false}>
           <Stack.Item fill>
             <TextField

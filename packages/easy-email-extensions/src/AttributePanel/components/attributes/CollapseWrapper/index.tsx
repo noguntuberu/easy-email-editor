@@ -1,6 +1,6 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Collapse, Space } from '@arco-design/web-react';
-import { useBlock, useEditorProps } from '@go-mailer/easy-email-editor';
+import { useBlock, useEditorProps, useFocusIdx } from '@go-mailer/easy-email-editor';
 import { isAdvancedBlock } from '@go-mailer/easy-email-core';
 import { Iteration } from '../Iteration';
 import { Condition } from '../Condition';
@@ -10,11 +10,21 @@ export interface CollapseWrapperProps {
   children: React.ReactNode | React.ReactElement;
 }
 
-export const CollapseWrapper: React.FC<CollapseWrapperProps> = props => {
+export const CollapseWrapper: React.FC<CollapseWrapperProps> = ({ defaultActiveKey, children }) => {
   const { enabledLogic } = useEditorProps();
-  const [activeKeys, setActiveKeys] = useState<string[]>([props.defaultActiveKey[0]]);
+  const [activeKeys, setActiveKeys] = useState<string[]>([defaultActiveKey[0]]);
 
   const { focusBlock } = useBlock();
+  const { focusIdx } = useFocusIdx();
+
+  // Capture once — each panel's first key is fixed, but the array literal
+  // is a new reference on every parent render, so we must not put it in deps.
+  const firstKeyRef = useRef(defaultActiveKey[0]);
+
+  // Reset to first section whenever the selected block changes
+  useEffect(() => {
+    setActiveKeys([firstKeyRef.current]);
+  }, [focusIdx]);
   const value = focusBlock?.data.value;
 
   const isAdvancedBlockType = isAdvancedBlock(focusBlock?.type);
@@ -63,7 +73,7 @@ export const CollapseWrapper: React.FC<CollapseWrapperProps> = props => {
         onChange={onChange}
         activeKey={activeKeys}
       >
-        {props.children}
+        {children}
         {enabledLogic && (
           <>
             <Iteration />

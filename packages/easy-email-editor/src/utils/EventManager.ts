@@ -4,6 +4,7 @@ export class EventManager {
   private static events: { [key: string]: ((...args: any[]) => any)[]; } = {};
 
   public static on(type: EventType.ACTIVE_TAB_CHANGE, callback: (payload: { currentTab: ActiveTabKeys, nextTab: ActiveTabKeys; }) => boolean): void;
+  public static on(type: Exclude<EventType, EventType.ACTIVE_TAB_CHANGE>, handler: (...args: any[]) => any): void;
   public static on(type: EventType, handler: (...args: any[]) => any) {
     const event = this.events[type];
     if (!event) {
@@ -18,6 +19,7 @@ export class EventManager {
   }
 
   public static exec(type: EventType.ACTIVE_TAB_CHANGE, payload: { currentTab: ActiveTabKeys, nextTab: ActiveTabKeys; }): boolean;
+  public static exec(type: Exclude<EventType, EventType.ACTIVE_TAB_CHANGE>, ...args: any[]): boolean;
   public static exec(type: EventType, ...args: any[]): boolean {
     const event = this.events[type];
 
@@ -42,4 +44,10 @@ export enum EventType {
   REMOVE_BLOCK = 'removeBlock',
 
   ACTIVE_TAB_CHANGE = 'activeTabChange',
+
+  /** Fired when the user's text selection inside the editor changes. */
+  SELECTION_CHANGE = 'selectionChange',
+
+  /** Fired when the user clicks a block in the canvas. Payload: block idx string. */
+  BLOCK_CLICK = 'blockClick',
 }

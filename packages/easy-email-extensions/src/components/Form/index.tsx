@@ -26,6 +26,7 @@ import { AutoCompleteProps, AutoComplete } from './AutoComplete';
 import { InputSearchProps } from '@arco-design/web-react/es/Input';
 import { ColorPickerField } from './ColorPickerField';
 import { NativeSlider, NativeSliderProps } from './NativeSlider';
+import { NativeStepper, NativeStepperProps } from './NativeStepper';
 
 export { RichTextField } from './RichTextField';
 
@@ -43,6 +44,8 @@ export const TextAreaField = enhancer<TextAreaProps>(ArcoInput.TextArea, val => 
 export const NumberField = enhancer<InputNumberProps>(InputNumber, e => e);
 
 export const SliderField = enhancer<NativeSliderProps>(NativeSlider, e => e);
+
+export const StepperField = enhancer<NativeStepperProps>(NativeStepper, e => e);
 
 export const UploadField = enhancer<UploadFieldProps>(Uploader, val => val);
 

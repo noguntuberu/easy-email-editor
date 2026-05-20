@@ -26,6 +26,10 @@ export { useFocusBlockLayout } from './hooks/useFocusBlockLayout';
 export * from './hooks/useDataTransfer';
 export * from './hooks/useFocusIdx';
 export * from './hooks/useHoverIdx';
+export { useSelectedText } from './hooks/useSelectedText';
+export type { TextSelectionInfo } from './hooks/useSelectedText';
+export { useEditorContent } from './hooks/useEditorContent';
+export type { EditorContent } from './hooks/useEditorContent';
 
 export { ActiveTabKeys } from './components/Provider/BlocksProvider';
 
@@ -43,3 +47,4 @@ export type { BlockAvatarWrapperProps } from './components/wrapper';
 export type { BlockGroup, CollectedBlock } from './components/Provider/PropsProvider';
 
 export * from './constants';
+export { EventManager, EventType } from './utils/EventManager';

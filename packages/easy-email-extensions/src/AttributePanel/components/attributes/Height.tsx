@@ -1,30 +1,25 @@
-import React, { useMemo } from 'react';
-import { TextField } from '../../../components/Form';
-import { useFocusIdx, Stack } from '@go-mailer/easy-email-editor';
+import React from 'react';
+import { StepperField } from '../../../components/Form';
+import { useFocusIdx } from '@go-mailer/easy-email-editor';
 import { UseFieldConfig } from 'react-final-form';
+import { sliderAdapter } from '../adapter';
 
 export function Height({
   inline,
-  config,
+  config = sliderAdapter,
 }: {
   inline?: boolean;
   config?: UseFieldConfig<any>;
 }) {
   const { focusIdx } = useFocusIdx();
 
-  return useMemo(() => {
-    return (
-      <Stack wrap={false}>
-        <Stack.Item fill>
-          <TextField
-            label={t('Height')}
-            name={`${focusIdx}.attributes.height`}
-            quickchange
-            inline={inline}
-            config={config}
-          />
-        </Stack.Item>
-      </Stack>
-    );
-  }, [focusIdx, inline]);
+  return (
+    <StepperField
+      label={t('Height')}
+      name={`${focusIdx}.attributes.height`}
+      value_type='number'
+      inline={inline}
+      config={config}
+    />
+  );
 }

@@ -30,21 +30,11 @@ export function RichTextToolBar(props: { onChange: (s: string) => void }) {
               top: 0,
               zIndex: 100,
               width: 'calc(100% - 16px)',
+              background: '#ffffff',
+              boxShadow: '0 2px 12px rgba(26,24,20,0.12)',
+              borderBottom: '1px solid rgba(26,24,20,0.07)',
             }}
           >
-            <div
-              style={{
-                position: 'absolute',
-                background: '#ffffff',
-                boxShadow: '0 2px 12px rgba(26,24,20,0.12)',
-                borderBottom: '1px solid rgba(26,24,20,0.07)',
-                height: '100%',
-                width: '100%',
-                left: 0,
-                top: 0,
-              }}
-            />
-
             <Tools onChange={props.onChange} />
           </div>
         </>,

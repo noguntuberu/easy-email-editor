@@ -21,14 +21,18 @@ import styles from './index.module.scss';
 import { presetBlocks } from './PresetBlocks';
 import { VideoBlock, VideoBlockType } from './VideoBlock';
 import { VideoPanel } from './VideoBlock/Panel';
+import { CountdownBlock, CountdownBlockType } from './CountdownBlock';
+import { CountdownPanel } from './CountdownBlock/Panel';
 import { BlockAttributeConfigurationManager } from '../AttributePanel/utils/BlockAttributeConfigurationManager';
 
 // eslint-disable-next-line quotes
 const FONT = "'Inter', 'DM Sans', -apple-system, sans-serif";
 
-// Register the Video custom block once (idempotent — BlockManager checks for duplicates)
+// Register custom blocks once (idempotent — BlockManager checks for duplicates)
 BlockManager.registerBlocks({ [VideoBlockType]: VideoBlock });
 BlockAttributeConfigurationManager.add({ [VideoBlockType]: VideoPanel });
+BlockManager.registerBlocks({ [CountdownBlockType]: CountdownBlock });
+BlockAttributeConfigurationManager.add({ [CountdownBlockType]: CountdownPanel });
 
 const IcoEdit = () => (
   <svg
@@ -162,6 +166,7 @@ const defaultCategories: ExtensionProps['categories'] = [
       { type: AdvancedType.NAVBAR },
       { type: AdvancedType.ACCORDION },
       { type: VideoBlockType },
+      { type: CountdownBlockType },
     ],
   },
   {
@@ -282,7 +287,18 @@ export const GoMailerLayout: React.FC<GoMailerLayoutProps> = props => {
           </div>
 
           {/* ── Canvas (EmailEditor lives here) ── */}
-          <div className={styles.canvasWrap}>
+          <div
+            className={styles.canvasWrap}
+            onClick={(e: React.MouseEvent) => {
+              const path = (e.nativeEvent as MouseEvent).composedPath();
+              const hitBlock = path.find(
+                el => el instanceof Element &&
+                  (el as Element).classList?.contains('email-block') &&
+                  !(el as Element).classList?.contains('node-type-page'),
+              );
+              if (!hitBlock) setFocusIdx(getPageIdx());
+            }}
+          >
             {/* Floating toolbar — mode tabs + undo/redo */}
             <div className={styles.canvasToolbar}>
               {/* Mode segment */}

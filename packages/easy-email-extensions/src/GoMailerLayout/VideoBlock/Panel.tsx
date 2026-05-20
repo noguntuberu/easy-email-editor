@@ -1,9 +1,11 @@
 import React from 'react';
 import { useFocusIdx, useEditorProps, Stack } from '@go-mailer/easy-email-editor';
 import { AttributesPanelWrapper } from '../../AttributePanel/components/attributes/AttributesPanelWrapper';
-import { ImageUploaderField, InputWithUnitField, TextField } from '../../components/Form';
+import { ImageUploaderField, TextField } from '../../components/Form';
 import { Align } from '../../AttributePanel/components/attributes/Align';
+import { Height } from '../../AttributePanel/components/attributes/Height';
 import { Padding } from '../../AttributePanel/components/attributes/Padding';
+import { Width } from '../../AttributePanel/components/attributes/Width';
 import { Collapse, Grid, Space } from '@arco-design/web-react';
 import { CollapseWrapper } from '../../AttributePanel/components/attributes/CollapseWrapper';
 
@@ -28,6 +30,7 @@ export function VideoPanel() {
               name={`${focusIdx}.attributes.src`}
               helpText={t('Upload or paste a URL for your video thumbnail.')}
               uploadHandler={onUploadImage}
+              autoTrigger
             />
           </Stack>
         </Collapse.Item>
@@ -37,15 +40,8 @@ export function VideoPanel() {
           header={t('Dimension')}
         >
           <Space direction='vertical'>
-            <Grid.Row>
-              <Grid.Col span={11}>
-                <InputWithUnitField
-                  label={t('Width')}
-                  name={`${focusIdx}.attributes.width`}
-                  unitOptions='default'
-                />
-              </Grid.Col>
-            </Grid.Row>
+            <Width pixelMode />
+            <Height />
             <Padding showResetAll />
             <Grid.Row>
               <Grid.Col span={24}>

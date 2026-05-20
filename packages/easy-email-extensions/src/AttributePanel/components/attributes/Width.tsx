@@ -2,22 +2,24 @@ import React, { useCallback } from 'react';
 import { SliderField } from '../../../components/Form';
 import { useFocusIdx, useBlock } from '@go-mailer/easy-email-editor';
 import { BasicType, getParentByIdx } from '@go-mailer/easy-email-core';
-import { InputWithUnitProps } from '@extensions/components/Form/InputWithUnit';
 import { UseFieldConfig } from 'react-final-form';
-import { percentAdapter } from '../adapter';
+import { percentAdapter, sliderAdapter } from '../adapter';
 
 export function Width({
   inline = false,
-  unitOptions,
-  config = percentAdapter,
+  config,
+  pixelMode = false,
 }: {
   inline?: boolean;
-  unitOptions?: InputWithUnitProps['unitOptions'];
   config?: UseFieldConfig<any>;
+  /** Store as px (0–600) and display as % of 600px. Default is % storage (0–100%). */
+  pixelMode?: boolean;
 }) {
   const { focusIdx } = useFocusIdx();
   const { focusBlock, values } = useBlock();
   const parentType = getParentByIdx(values, focusIdx)?.type;
+
+  const resolvedConfig = config ?? (pixelMode ? sliderAdapter : percentAdapter);
 
   const validate = useCallback(
     (val: string): string | undefined => {
@@ -38,9 +40,10 @@ export function Width({
       inline={inline}
       name={`${focusIdx}.attributes.width`}
       value_type='number'
-      config={config}
-      max={100}
-      percentMode
+      config={resolvedConfig}
+      max={pixelMode ? 600 : 100}
+      percentMode={!pixelMode}
+      pixelMax={600}
     />
   );
 }

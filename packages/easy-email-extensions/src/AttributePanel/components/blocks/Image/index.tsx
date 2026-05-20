@@ -3,10 +3,10 @@ import { Padding } from '@extensions/AttributePanel/components/attributes/Paddin
 import {
   ColorPickerField,
   ImageUploaderField,
-  InputWithUnitField,
   SwitchField,
   TextField,
 } from '@extensions/components/Form';
+import { Width } from '@extensions/AttributePanel/components/attributes/Width';
 import { Height } from '@extensions/AttributePanel/components/attributes/Height';
 import { Link } from '@extensions/AttributePanel/components/attributes/Link';
 import { Align } from '@extensions/AttributePanel/components/attributes/Align';
@@ -35,7 +35,7 @@ export function Image() {
 
   return (
     <AttributesPanelWrapper style={{ padding: 0 }}>
-      <CollapseWrapper defaultActiveKey={['0', '1', '2', '3', '4']}>
+      <CollapseWrapper defaultActiveKey={['1', '0', '2', '3', '4']}>
         <Collapse.Item
           name='1'
           header={t('Setting')}
@@ -52,6 +52,7 @@ export function Image() {
                 'The image suffix should be .jpg, jpeg, png, gif, etc. Otherwise, the picture may not be displayed normally.',
               )}
               uploadHandler={onUploadImage}
+              autoTrigger
             />
             <ColorPickerField
               label={t('Color')}
@@ -71,22 +72,8 @@ export function Image() {
           header={t('Dimension')}
         >
           <Space direction='vertical'>
-            <Grid.Row>
-              <Grid.Col span={11}>
-                <InputWithUnitField
-                  label={t('Width')}
-                  name={`${focusIdx}.attributes.width`}
-                  unitOptions='default'
-                />
-              </Grid.Col>
-              <Grid.Col
-                offset={1}
-                span={11}
-              >
-                <Height config={imageHeightAdapter} />
-              </Grid.Col>
-            </Grid.Row>
-
+            <Width pixelMode />
+            <Height config={imageHeightAdapter} />
             <Padding showResetAll />
             <Grid.Row>
               <Grid.Col span={24}>

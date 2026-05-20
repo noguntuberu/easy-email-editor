@@ -59,6 +59,7 @@ const list = [
       attributes: {
         align: 'center',
         'base-url': 'https://mjml.io',
+        'background-color': '#ffffff',
       },
       children: [],
     },

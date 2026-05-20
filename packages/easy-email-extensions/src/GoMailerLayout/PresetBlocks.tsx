@@ -137,7 +137,35 @@ const headerHeroPayload = section(
   { 'background-color': '#1a1814', padding: '48px 0px 40px' },
 );
 
-// ─── 4. Product Card (3-up) ────────────────────────────────────────────────
+// ─── 4. Product Card (single) ──────────────────────────────────────────────
+
+const singleProductCardPayload = section(
+  [
+    col(
+      [
+        imgBlock({ width: '100%', padding: '0px' }),
+        textBlock(
+          '<p style="text-align:center;font-weight:600;margin:0;">Product Name</p>',
+          { padding: '12px 16px 4px', 'font-size': '14px' },
+        ),
+        textBlock('<p style="text-align:center;color:#6b6660;margin:0;">$29.99</p>', {
+          padding: '0px 16px 12px',
+          'font-size': '13px',
+        }),
+        btnBlock('Buy Now'),
+      ],
+      {
+        padding: '0px',
+        border: '1px solid rgba(26,24,20,0.08)',
+        'background-color': '#ffffff',
+        'border-radius': '8px',
+      },
+    ),
+  ],
+  { padding: '16px 24px', 'background-color': '#f7f5f2' },
+);
+
+// ─── 4b. Product Card (3-up) ───────────────────────────────────────────────
 
 const makeProductCol = () =>
   col(
@@ -145,10 +173,7 @@ const makeProductCol = () =>
       imgBlock({ width: '160px', padding: '0px' }),
       textBlock(
         '<p style="text-align:center;font-weight:600;margin:0;">Product Name</p>',
-        {
-          padding: '5px 4px 1px',
-          'font-size': '13px',
-        },
+        { padding: '5px 4px 1px', 'font-size': '13px' },
       ),
       textBlock('<p style="text-align:center;color:#6b6660;margin:0;">$29.99</p>', {
         padding: '0px 4px 4px',
@@ -156,12 +181,16 @@ const makeProductCol = () =>
       }),
       btnBlock('Buy Now'),
     ],
-    { padding: '0px 4px' },
+    {
+      padding: '8px',
+      border: '1px solid rgba(26,24,20,0.08)',
+      'background-color': '#ffffff',
+    },
   );
 
 const productCardPayload = section(
   [makeProductCol(), makeProductCol(), makeProductCol()],
-  { padding: '20px 0px' },
+  { padding: '20px 8px', 'background-color': '#f7f5f2' },
 );
 
 // ─── 4. Quote / Testimonial ────────────────────────────────────────────────
@@ -426,6 +455,68 @@ const ThumbHeaderHero = () => (
   </svg>
 );
 
+const ThumbSingleProduct = () => (
+  <svg
+    width='56'
+    height='44'
+    viewBox='0 0 56 44'
+    fill='none'
+  >
+    {/* Full-width card */}
+    <rect
+      x='4'
+      y='2'
+      width='48'
+      height='40'
+      rx='3'
+      fill='#f4f2ef'
+    />
+    {/* Image placeholder */}
+    <rect
+      x='4'
+      y='2'
+      width='48'
+      height='20'
+      rx='3'
+      fill='#e8e4e0'
+    />
+    {/* Mountain icon in image */}
+    <path
+      d='M22 18 l6-8 l4 5 l2-3 l6 6 Z'
+      fill='#c8c4c0'
+      opacity='0.7'
+    />
+    {/* Title bar */}
+    <rect
+      x='10'
+      y='26'
+      width='28'
+      height='2.5'
+      rx='1'
+      fill='#c8c4c0'
+    />
+    {/* Price bar */}
+    <rect
+      x='18'
+      y='30.5'
+      width='14'
+      height='2'
+      rx='1'
+      fill='#d0ccc8'
+    />
+    {/* Button */}
+    <rect
+      x='12'
+      y='35'
+      width='28'
+      height='5'
+      rx='2.5'
+      fill='#1a1814'
+      opacity='0.75'
+    />
+  </svg>
+);
+
 const ThumbProductCard = () => (
   <svg
     width='56'
@@ -602,8 +693,15 @@ export const presetBlocks: React.ReactNode[] = [
     thumbnail={<ThumbHeaderHero />}
   />,
   <PresetCard
+    key='product-card-single'
+    label='Single Product'
+    type={AdvancedType.SECTION}
+    payload={singleProductCardPayload}
+    thumbnail={<ThumbSingleProduct />}
+  />,
+  <PresetCard
     key='product-card'
-    label='Product Card'
+    label='Products (3-up)'
     type={AdvancedType.SECTION}
     payload={productCardPayload}
     thumbnail={<ThumbProductCard />}

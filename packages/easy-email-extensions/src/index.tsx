@@ -19,3 +19,6 @@ export { getContextMergeTags } from './utils/getContextMergeTags';
 export { getIconNameByBlockType, setIconsMap } from './utils/getIconNameByBlockType';
 export { getBlockTitle } from './utils/getBlockTitle';
 export { MjmlToJson } from './utils/MjmlToJson';
+
+export { useAIContext } from './hooks/useAIContext';
+export type { AIEmailContext, AIBlockSummary } from './hooks/useAIContext';

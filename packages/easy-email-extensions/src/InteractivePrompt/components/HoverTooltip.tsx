@@ -1,9 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
-import { getNodeTypeFromClassName, BlockManager } from '@go-mailer/easy-email-core';
+import {
+  getNodeTypeFromClassName,
+  BlockManager,
+  BasicType,
+} from '@go-mailer/easy-email-core';
 import { createPortal } from 'react-dom';
 import {
   getEditorRoot,
+  useDataTransfer,
   useEditorContext,
   useFocusIdx,
   useHoverIdx,
@@ -11,8 +16,23 @@ import {
 } from '@go-mailer/easy-email-editor';
 import { awaitForElement } from '@extensions/utils/awaitForElement';
 
+function getIncompatibleMessage(dragType: string): string | null {
+  const block = BlockManager.getBlockByType(dragType);
+  if (!block?.validParentType?.length) return null;
+  const parentNames = block.validParentType
+    .map(pt => BlockManager.getBlockByType(pt)?.name)
+    .filter(Boolean) as string[];
+  if (!parentNames.length) return null;
+  const list =
+    parentNames.length === 1
+      ? parentNames[0]
+      : `${parentNames.slice(0, -1).join(', ')} or ${parentNames[parentNames.length - 1]}`;
+  return `Needs a ${list}`;
+}
+
 export function HoverTooltip() {
   const { hoverIdx, direction, isDragging } = useHoverIdx();
+  const { dataTransfer } = useDataTransfer();
   const lazyHoverIdx = useLazyState(hoverIdx, 60);
   const { focusIdx } = useFocusIdx();
   const [isTop, setIsTop] = useState(false);
@@ -56,8 +76,15 @@ export function HoverTooltip() {
       : null;
   }, [blockNode]);
 
+  // Incompatible drop: dragging but no valid insertion point found
+  const incompatibleMessage = useMemo(() => {
+    if (!isDragging || !dataTransfer?.type || dataTransfer.parentIdx !== undefined) return null;
+    return getIncompatibleMessage(dataTransfer.type);
+  }, [isDragging, dataTransfer]);
+
   if (focusIdx === hoverIdx && !isDragging) return null;
   if (!block || !blockNode) return null;
+  if (block.type === BasicType.PAGE) return null;
 
   return (
     <>
@@ -76,10 +103,11 @@ export function HoverTooltip() {
         >
           <TipNode
             type={isDragging ? 'drag' : 'hover'}
-            lineWidth={1}
+            lineWidth={3}
             title={block.name}
             direction={isTop && direction === 'top' ? 'noEnoughTop' : direction}
             isDragging={isDragging}
+            incompatibleMessage={incompatibleMessage ?? undefined}
           />
         </div>,
         blockNode,
@@ -92,12 +120,13 @@ interface TipNodeProps {
   title: string;
   direction?: string;
   isDragging?: boolean;
-  lineWidth: number;
+  lineWidth?: number;
   type: 'drag' | 'hover';
+  incompatibleMessage?: string;
 }
 
 function TipNode(props: TipNodeProps) {
-  const { direction, title, lineWidth, type } = props;
+  const { direction, title, lineWidth = 3, type, incompatibleMessage } = props;
   const dragTitle = useMemo(() => {
     if (direction === 'top' || direction === 'noEnoughTop') {
       return `${t('Insert before')} ${title}`;
@@ -109,13 +138,7 @@ function TipNode(props: TipNodeProps) {
     return `${t('Drag to')} ${title}`;
   }, [direction, title]);
 
-  const color = useMemo(() => {
-    if (type === 'drag') {
-      return 'var(--hover-color)';
-    } else {
-      return 'var(--hover-color)';
-    }
-  }, [type]);
+  const color = incompatibleMessage ? 'rgba(220,38,38,0.7)' : 'var(--hover-color)';
 
   return (
     <div
@@ -149,32 +172,72 @@ function TipNode(props: TipNodeProps) {
           width: '100%',
           height: '100%',
           outlineOffset: `-${lineWidth}px`,
-          outline: `${lineWidth}px solid ${color}`,
+          outline: `${lineWidth}px dashed ${color}`,
         }}
       >
-        {type === 'hover' && (
+        {type === 'hover' && !incompatibleMessage && (
           <div
             style={{
               position: 'absolute',
-              left: 0,
+              right: 0,
               top: 0,
+              transform: 'translateY(-100%)',
+              paddingBottom: '5px',
             }}
           >
             <div
               style={{
-                backgroundColor: color,
-                color: '#ffffff',
-                height: '22px',
-                lineHeight: '22px',
                 display: 'inline-flex',
-                padding: '1px 5px',
-                boxSizing: 'border-box',
+                alignItems: 'center',
+                background: 'rgba(22, 20, 17, 0.82)',
+                backdropFilter: 'blur(6px)',
+                borderRadius: '6px',
+                padding: '0 8px',
+                height: '22px',
+                boxShadow: '0 2px 10px rgba(0,0,0,0.22)',
+                color: 'rgba(255,255,255,0.6)',
+                fontSize: '10px',
+                fontFamily: 'Inter, sans-serif',
+                fontWeight: 600,
+                letterSpacing: '0.06em',
+                textTransform: 'uppercase',
                 whiteSpace: 'nowrap',
-                fontFamily: 'sans-serif',
-                transform: 'translateY(-100%)',
               }}
             >
               {title}
+            </div>
+          </div>
+        )}
+        {incompatibleMessage && (
+          <div
+            style={{
+              position: 'absolute',
+              left: '50%',
+              top: '50%',
+              transform: 'translate(-50%, -50%)',
+            }}
+          >
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 5,
+                background: 'rgba(180,20,20,0.88)',
+                backdropFilter: 'blur(6px)',
+                borderRadius: '6px',
+                padding: '0 10px',
+                height: '24px',
+                boxShadow: '0 2px 10px rgba(0,0,0,0.28)',
+                color: '#fff',
+                fontSize: '10px',
+                fontFamily: 'Inter, sans-serif',
+                fontWeight: 600,
+                letterSpacing: '0.04em',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              <span style={{ opacity: 0.7 }}>✕</span>
+              {incompatibleMessage}
             </div>
           </div>
         )}
@@ -195,15 +258,23 @@ function TipNode(props: TipNodeProps) {
           <div
             style={{
               position: 'absolute',
-              color: '#ffffff',
-              backgroundColor: color,
-              lineHeight: '22px',
               display: 'inline-flex',
-              maxWidth: '100%',
-              textAlign: 'center',
+              alignItems: 'center',
+              background: 'rgba(22, 20, 17, 0.82)',
+              backdropFilter: 'blur(6px)',
+              WebkitBackdropFilter: 'blur(6px)',
+              borderRadius: '6px',
+              padding: '0 8px',
+              height: '22px',
+              boxShadow: '0 2px 10px rgba(0,0,0,0.22)',
+              color: 'rgba(255,255,255,0.6)',
+              fontSize: '10px',
+              fontFamily: 'Inter, sans-serif',
+              fontWeight: 600,
+              letterSpacing: '0.06em',
+              textTransform: 'uppercase',
               whiteSpace: 'nowrap',
-              padding: '1px 5px',
-
+              maxWidth: '100%',
               ...positionStyleMap[props.direction || 'none'],
             }}
           >
@@ -255,32 +326,34 @@ const positionStyleMap: Record<string, any> = {
   },
 };
 
+const DRAG_LINE_COLOR = 'rgba(22, 20, 17, 0.55)';
+
 const directionImage: Record<string, any> = {
   top: {
     backgroundImage: `linear-gradient(
       to bottom,
-      var(--hover-color) 3px ,
+      ${DRAG_LINE_COLOR} 3px ,
       transparent 3px
     )`,
   },
   bottom: {
     backgroundImage: `linear-gradient(
       to top,
-      var(--hover-color) 3px ,
+      ${DRAG_LINE_COLOR} 3px ,
       transparent 3px
     )`,
   },
   left: {
     backgroundImage: `linear-gradient(
       to right,
-      var(--hover-color) 3px ,
+      ${DRAG_LINE_COLOR} 3px ,
       transparent 3px
     )`,
   },
   right: {
     backgroundImage: `linear-gradient(
       to left,
-      var(--hover-color) 3px ,
+      ${DRAG_LINE_COLOR} 3px ,
       transparent 3px
     )`,
   },

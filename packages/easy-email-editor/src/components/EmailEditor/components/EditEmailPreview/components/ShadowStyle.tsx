@@ -41,11 +41,13 @@ export function ShadowStyle() {
             }
 
 
+
             ${styles}
 
             `,
         }}
       />
+      <style>{'.node-type-page { min-height: 300px; }'}</style>
     </>
   );
 }

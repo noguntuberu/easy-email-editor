@@ -17,14 +17,23 @@ export type IVideoBlock = IBlockData<
     src: string;
     href: string;
     width: string;
+    height: string;
     'container-background-color': string;
   },
   Record<string, never>
 >;
 
-// SVG placeholder — renders inline, no network request needed
-const PLACEHOLDER =
-  'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNjAwIDQwMCI+PHJlY3Qgd2lkdGg9IjYwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNlOGU0ZTAiLz48cmVjdCB4PSIxODAiIHk9IjEyMCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIxNjAiIHJ4PSIxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzhjNGMwIiBzdHJva2Utd2lkdGg9IjQiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSIyMDAiIHI9IjQ4IiBmaWxsPSJyZ2JhKDI2LDI0LDIwLDAuMTIpIi8+PHBvbHlnb24gcG9pbnRzPSIyODAsMTcwIDI4MCwyMzAgMzQ4LDIwMCIgZmlsbD0iI2M4YzRjMCIvPjx0ZXh0IHg9IjMwMCIgeT0iMzIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZmlsbD0iI2I4YjRiMCI+QWRkIGEgdGh1bWJuYWlsPC90ZXh0Pjwvc3ZnPg==';
+const VIDEO_PLACEHOLDER_SRC = `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="100" viewBox="0 0 600 100">
+    <rect width="600" height="100" fill="#f4f2ef"/>
+    <rect x="1" y="1" width="598" height="98" rx="4" fill="none" stroke="#dedad6" stroke-width="1.5" stroke-dasharray="8 4"/>
+    <g transform="translate(286,29)">
+      <rect width="28" height="22" rx="3" fill="none" stroke="#c8c4c0" stroke-width="1.5"/>
+      <polygon points="10,5 10,17 21,11" fill="#c8c4c0"/>
+    </g>
+    <text x="300" y="67" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="500" fill="#b5b1ac">Click to add video thumbnail</text>
+  </svg>`
+)}`;
 
 export const VideoBlock = createCustomBlock<IVideoBlock>({
   name: 'Video',
@@ -35,9 +44,10 @@ export const VideoBlock = createCustomBlock<IVideoBlock>({
       type: VideoBlockType,
       data: { value: {} },
       attributes: {
-        src: PLACEHOLDER,
+        src: '',
         href: '',
         width: '600px',
+        height: '100px',
         'container-background-color': '#ffffff',
       },
       children: [],
@@ -45,14 +55,17 @@ export const VideoBlock = createCustomBlock<IVideoBlock>({
     return mergeBlock(defaultData, payload);
   },
   render: ({ data, idx, mode }) => {
-    const { src, href, width } = data.attributes;
+    const { src, href, width, height } = data.attributes;
+    const effectiveSrc = mode === 'testing' && !src ? VIDEO_PLACEHOLDER_SRC : src;
+
     return (
       <Image
         css-class={mode === 'testing' ? getPreviewClassName(idx!, data.type) : ''}
-        src={src}
+        src={effectiveSrc}
         href={href || undefined}
         target='_blank'
         width={width}
+        height={height || undefined}
         padding='0px'
         align='center'
         container-background-color={data.attributes['container-background-color']}

@@ -78,6 +78,7 @@ export function MjmlDomRender() {
         dataSource: cloneDeep(mergeTags),
       }),
     ).html;
+
     return renderHtml;
   }, [mergeTags, pageData]);
 

@@ -1,19 +1,17 @@
-import React, { useState, useCallback, useRef, useMemo } from 'react';
+import React, { useState, useCallback, useRef, useMemo, useEffect } from 'react';
+import { EventManager, EventType } from '@go-mailer/easy-email-editor';
 import {
   Dropdown,
-  Grid,
   Input,
   Menu,
   Message,
-  Modal,
   Popover,
   Spin,
   Button as ArcoButton,
 } from '@arco-design/web-react';
-import { IconPlus, IconEye, IconDelete, IconAt } from '@arco-design/web-react/icon';
+import { IconAt } from '@arco-design/web-react/icon';
 import styles from './index.module.scss';
 import { Uploader, UploaderServer } from '@extensions/AttributePanel/utils/Uploader';
-import { classnames } from '@extensions/AttributePanel/utils/classnames';
 import { previewLoadImage } from '@extensions/AttributePanel/utils/previewLoadImage';
 import { MergeTags } from '@extensions';
 import { IconFont, useEditorProps } from '@go-mailer/easy-email-editor';
@@ -24,12 +22,13 @@ export interface ImageUploaderProps {
   label: string;
   uploadHandler?: UploaderServer;
   autoCompleteOptions?: Array<{ value: string; label: React.ReactNode }>;
+  /** If true, opens the file picker immediately on mount when value is empty. */
+  autoTrigger?: boolean;
 }
 
 export function ImageUploader(props: ImageUploaderProps) {
   const { mergeTags } = useEditorProps();
   const [isUploading, setIsUploading] = useState(false);
-  const [preview, setPreview] = useState(false);
   const uploadHandlerRef = useRef<UploaderServer | null | undefined>(props.uploadHandler);
 
   const onChange = props.onChange;
@@ -59,6 +58,16 @@ export function ImageUploader(props: ImageUploaderProps) {
 
     uploader.chooseFile();
   }, [isUploading, onChange]);
+
+  // Open the file picker when the user clicks the widget and no image is set.
+  useEffect(() => {
+    if (!props.autoTrigger || !uploadHandlerRef.current) return;
+    const handler = () => {
+      if (!props.value) onUpload();
+    };
+    EventManager.on(EventType.BLOCK_CLICK, handler);
+    return () => EventManager.off(EventType.BLOCK_CLICK, handler);
+  }, [props.autoTrigger, props.value, onUpload]);
 
   const onPaste = useCallback(
     async (e: React.ClipboardEvent<HTMLInputElement>) => {
@@ -93,53 +102,6 @@ export function ImageUploader(props: ImageUploaderProps) {
     props.onChange('');
   }, [props]);
 
-  const content = useMemo(() => {
-    if (isUploading) {
-      return (
-        <div className={styles['item']}>
-          <div className={classnames(styles['info'])}>
-            <Spin />
-            <div className={styles['btn-wrap']} />
-          </div>
-        </div>
-      );
-    }
-
-    if (!props.value) {
-      return (
-        <div
-          className={styles['upload']}
-          onClick={onUpload}
-        >
-          <IconPlus />
-          <div>Upload</div>
-        </div>
-      );
-    }
-
-    return (
-      <div className={styles['item']}>
-        <div className={classnames(styles['info'])}>
-          <img src={props.value} />
-          <div className={styles['btn-wrap']}>
-            <a
-              title={t('Preview')}
-              onClick={() => setPreview(true)}
-            >
-              <IconEye />
-            </a>
-            <a
-              title={t('Remove')}
-              onClick={() => onRemove()}
-            >
-              <IconDelete />
-            </a>
-          </div>
-        </div>
-      </div>
-    );
-  }, [isUploading, onRemove, onUpload, props.value]);
-
   if (!props.uploadHandler) {
     return (
       <Input
@@ -150,73 +112,96 @@ export function ImageUploader(props: ImageUploaderProps) {
   }
 
   return (
-    <div className={styles.wrap}>
-      <div className={styles['container']}>
-        {content}
-        <Grid.Row style={{ width: '100%' }}>
-          {mergeTags && (
-            <Popover
-              trigger='click'
-              content={
-                <MergeTags
-                  value={props.value}
-                  onChange={onChange}
-                />
-              }
-            >
-              <ArcoButton icon={<IconFont iconName='icon-merge-tags' />} />
-            </Popover>
-          )}
-          <Input
-            style={{ flex: 1 }}
-            onPaste={onPaste}
-            value={props.value}
-            onChange={onChange}
-            disabled={isUploading}
-          />
-          {props.autoCompleteOptions && (
-            <Dropdown
-              position='tr'
-              droplist={
-                <Menu
-                  onClickMenuItem={indexStr => {
-                    if (!props.autoCompleteOptions) return;
-                    onChange(props.autoCompleteOptions[+indexStr]?.value);
-                  }}
-                >
-                  {props.autoCompleteOptions.map((item, index) => {
-                    return (
-                      <Menu.Item
-                        style={{ display: 'flex', alignItems: 'center' }}
-                        key={index.toString()}
-                      >
-                        <img
-                          src={item.value}
-                          style={{ width: 20, height: 20 }}
-                        />
-                        &emsp;<span>{item.label}</span>
-                      </Menu.Item>
-                    );
-                  })}
-                </Menu>
-              }
-            >
-              <ArcoButton icon={<IconAt />} />
-            </Dropdown>
-          )}
-        </Grid.Row>
-      </div>
-      <Modal
-        visible={preview}
-        footer={null}
-        onCancel={() => setPreview(false)}
-      >
-        <img
-          alt={t('Preview')}
-          style={{ width: '100%' }}
-          src={props.value}
+    <div>
+      {/* ── Image area ── */}
+      {isUploading ? (
+        <div className={styles.uploading}>
+          <Spin />
+        </div>
+      ) : props.value ? (
+        <div className={styles.preview}>
+          <div
+            className={styles.previewImgWrap}
+            onClick={onUpload}
+            title={t('Click to replace')}
+          >
+            <img src={props.value} alt='' />
+          </div>
+          <div className={styles.previewActions}>
+            <button className={`${styles.actionBtn} ${styles.replaceBtn}`} onClick={onUpload} type='button'>
+              <svg width='11' height='11' viewBox='0 0 11 11' fill='none'>
+                <path d='M1 9.5h9M7 1.5l2.5 2.5-5 5H2V6.5l5-5z' stroke='currentColor' strokeWidth='1.2' strokeLinecap='round' strokeLinejoin='round' />
+              </svg>
+              Replace
+            </button>
+            <button className={`${styles.actionBtn} ${styles.removeBtn}`} onClick={onRemove} type='button'>
+              <svg width='11' height='11' viewBox='0 0 11 11' fill='none'>
+                <path d='M1.5 3h8M4 3V1.5h3V3M2.5 3l.5 6.5h5L9 3' stroke='currentColor' strokeWidth='1.2' strokeLinecap='round' strokeLinejoin='round' />
+              </svg>
+              Remove
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className={styles.dropzone} onClick={onUpload}>
+          <svg className={styles.dropzoneIcon} width='20' height='20' viewBox='0 0 20 20' fill='none'>
+            <path d='M10 13V4M10 4l-3 3M10 4l3 3' stroke='currentColor' strokeWidth='1.5' strokeLinecap='round' strokeLinejoin='round' />
+            <path d='M3 14v1.5A1.5 1.5 0 004.5 17h11A1.5 1.5 0 0017 15.5V14' stroke='currentColor' strokeWidth='1.5' strokeLinecap='round' />
+          </svg>
+          <span className={styles.dropzoneLabel}>Click to upload</span>
+          <span className={styles.dropzoneHint}>or paste a URL below</span>
+        </div>
+      )}
+
+      {/* ── URL input ── */}
+      <div className={styles.urlRow}>
+        {mergeTags && (
+          <Popover
+            trigger='click'
+            content={
+              <MergeTags
+                value={props.value}
+                onChange={onChange}
+              />
+            }
+          >
+            <ArcoButton icon={<IconFont iconName='icon-merge-tags' />} />
+          </Popover>
+        )}
+        <Input
+          style={{ flex: 1 }}
+          placeholder={t('Paste image URL…')}
+          onPaste={onPaste}
+          value={props.value}
+          onChange={onChange}
+          disabled={isUploading}
         />
-      </Modal>
+        {props.autoCompleteOptions && (
+          <Dropdown
+            position='tr'
+            droplist={
+              <Menu
+                onClickMenuItem={indexStr => {
+                  if (!props.autoCompleteOptions) return;
+                  onChange(props.autoCompleteOptions[+indexStr]?.value);
+                }}
+              >
+                {props.autoCompleteOptions.map((item, index) => (
+                  <Menu.Item
+                    style={{ display: 'flex', alignItems: 'center' }}
+                    key={index.toString()}
+                  >
+                    <img src={item.value} style={{ width: 20, height: 20 }} />
+                    &emsp;<span>{item.label}</span>
+                  </Menu.Item>
+                ))}
+              </Menu>
+            }
+          >
+            <ArcoButton icon={<IconAt />} />
+          </Dropdown>
+        )}
+      </div>
     </div>
   );
 }

@@ -6,6 +6,7 @@ import {
   TextAreaField,
   TextField,
 } from '@extensions/components/Form';
+import { Width } from '@extensions/AttributePanel/components/attributes/Width';
 import { AddFont } from '@extensions/components/Form/AddFont';
 import { Collapse, Grid, Space } from '@arco-design/web-react';
 import { Stack, useFocusIdx } from '@go-mailer/easy-email-editor';
@@ -25,7 +26,7 @@ export function Page({ hideSubTitle, hideSubject }: PageProps) {
   return (
     <AttributesPanelWrapper style={{ padding: 0 }}>
       <Stack.Item fill>
-        <Collapse defaultActiveKey={['0', '1']}>
+        <Collapse defaultActiveKey={['0']}>
           <Collapse.Item
             name='0'
             header={t('Email Setting')}
@@ -45,9 +46,10 @@ export function Page({ hideSubTitle, hideSubject }: PageProps) {
                   inline
                 />
               )}
-              <InputWithUnitField
-                label={t('Width')}
-                name={`${focusIdx}.attributes.width`}
+              <Width pixelMode inline />
+              <ColorPickerField
+                label={t('Background')}
+                name={`${focusIdx}.attributes.background-color`}
                 inline
               />
               <InputWithUnitField
@@ -110,15 +112,6 @@ export function Page({ hideSubTitle, hideSubject }: PageProps) {
                   <ColorPickerField
                     label={t('Text color')}
                     name={`${focusIdx}.data.value.text-color`}
-                  />
-                </Grid.Col>
-                <Grid.Col
-                  offset={1}
-                  span={11}
-                >
-                  <ColorPickerField
-                    label={t('Background')}
-                    name={`${focusIdx}.attributes.background-color`}
                   />
                 </Grid.Col>
               </Grid.Row>

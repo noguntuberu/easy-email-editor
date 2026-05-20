@@ -1,5 +1,5 @@
 import { Field, UseFieldConfig } from 'react-final-form';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRefState } from '@go-mailer/easy-email-editor';
 import { debounce } from 'lodash';
 import { Form, FormItemProps } from '@arco-design/web-react';
@@ -118,21 +118,34 @@ export default function enhancer<P extends { onChange?: (...rest: any) => any }>
           {...config}
         >
           {({ input: { onBlur, onChange, value }, meta }) => {
-            // eslint-disable-next-line react-hooks/exhaustive-deps
+            // Keep latest callbacks in refs so the debounce function never
+            // needs to be recreated — react-final-form rotates onChange/onBlur
+            // on every render, and recreating the debounce cancels pending calls.
+            const onChangeRef = useRef(onChange);
+            const onBlurRef = useRef(onBlur);
+            onChangeRef.current = onChange;
+            onBlurRef.current = onBlur;
 
-            const debounceCallbackChange = useCallback(
-              debounce(
-                val => {
-                  onChange(val);
-                  onBlur();
-                },
-                debounceTime,
-                {
-                  // maxWait: 500,
-                },
-              ),
-              [onChange, onBlur],
+            // True while a user edit is queued but not yet committed to form state.
+            // Prevents the sync effect below from reverting the visible value.
+            const isPendingRef = useRef(false);
+
+            // eslint-disable-next-line react-hooks/exhaustive-deps
+            const debounceCallbackChange = useMemo(
+              () =>
+                debounce(
+                  (val: any) => {
+                    onChangeRef.current(val);
+                    onBlurRef.current();
+                    isPendingRef.current = false;
+                  },
+                  debounceTime,
+                ),
+              [debounceTime], // stable — does not depend on onChange/onBlur
             );
+
+            // Cancel any pending debounce when the field unmounts.
+            useEffect(() => () => debounceCallbackChange.cancel(), [debounceCallbackChange]);
 
             const onFieldChange: P['onChange'] = useCallback(
               (e: any) => {
@@ -140,6 +153,7 @@ export default function enhancer<P extends { onChange?: (...rest: any) => any }>
                   ? onChangeAdapter(changeAdapter(e))
                   : changeAdapter(e);
 
+                isPendingRef.current = true;
                 setCurrentValue(newVal);
                 if (!changeOnBlur) {
                   debounceCallbackChange(newVal);
@@ -150,17 +164,19 @@ export default function enhancer<P extends { onChange?: (...rest: any) => any }>
 
             const onFieldBlur = useCallback(() => {
               if (changeOnBlur) {
-                onChange(currentValueRef.current);
-                onBlur();
+                onChangeRef.current(currentValueRef.current);
+                onBlurRef.current();
               }
-            }, [onBlur, onChange]);
+            }, []);
 
             useEffect(() => {
+              // Skip sync while the user has an uncommitted edit in flight.
+              if (isPendingRef.current) return;
+
               let cleanedValue = value;
               if (value_type && value_type === 'number' && !props.range) {
                 cleanedValue = Number(value);
               }
-
               setCurrentValue(cleanedValue);
             }, [value]);
 
