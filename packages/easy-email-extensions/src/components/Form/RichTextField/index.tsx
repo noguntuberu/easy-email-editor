@@ -31,6 +31,10 @@ export const RichTextField = (props: Omit<InlineTextProps, 'onChange' | 'mutator
       if (fixedContainer?.contains(e.target as Node)) {
         return;
       }
+      const richTextBar = document.getElementById(RICH_TEXT_BAR_ID);
+      if (richTextBar?.contains(e.target as Node)) {
+        return;
+      }
       setContentEditableName('');
     };
 

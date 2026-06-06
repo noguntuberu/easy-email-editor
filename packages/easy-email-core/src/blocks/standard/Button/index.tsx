@@ -13,6 +13,8 @@ export type IButton = IBlockData<
     'background-color'?: string;
     'container-background-color'?: string;
     border?: string;
+    'border-width'?: string;
+    'border-color'?: string;
     'border-radius'?: string;
     href?: string;
     rel?: string;
@@ -63,7 +65,7 @@ export const Button = createBlock<IButton>({
         border: 'none',
         'text-align': 'center',
         href: '#',
-        'container-background-color': '#ffffff',
+        'container-background-color': '',
       },
       children: [],
     };

@@ -21,8 +21,64 @@ import {
 import { getContentEditableClassName } from './getContentEditableClassName';
 import { isNavbarBlock } from './isNavbarBlock';
 import { isTableBlock } from './isTableBlock';
+import { getShadowRoot } from './getShadowRoot';
 
 const domParser = new DOMParser();
+
+/**
+ * Uncontrolled wrapper for a `contenteditable` host element.
+ *
+ * The previous implementation rendered these nodes with
+ * `key={performance.now()}` + `dangerouslySetInnerHTML`, which forced React to
+ * unmount and remount the element on every render. Whenever a toolbar command
+ * (bold, italic, color, …) fired the debounced `onChange`, the block re-rendered
+ * and the live contenteditable was torn down — destroying the caret, the text
+ * selection and the focus the user was relying on.
+ *
+ * Instead we keep a stable element and treat its live DOM as the source of
+ * truth while it is being edited. innerHTML is only (re)written when the element
+ * is NOT focused and its current markup actually differs from the incoming
+ * value (e.g. external updates such as undo/redo or switching blocks). This
+ * preserves focus + selection across the re-render triggered by a toolbar
+ * action.
+ */
+const ContentEditableNode = React.memo(function ContentEditableNode({
+  tagName,
+  attributes,
+  style,
+  html,
+}: {
+  tagName: string;
+  attributes: { [key: string]: string };
+  style: React.CSSProperties | undefined;
+  html: string;
+}): React.ReactElement {
+  const ref = React.useRef<HTMLElement | null>(null);
+
+  React.useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const root = getShadowRoot();
+    const active = root?.activeElement ?? null;
+    const isEditing = active === el || (active ? el.contains(active) : false);
+
+    // While this element is focused the user is actively editing it, so its
+    // live DOM (caret + selection) is authoritative. Re-applying innerHTML here
+    // would wipe the selection right after a toolbar command, so skip it.
+    if (isEditing) return;
+
+    if (el.innerHTML !== html) {
+      el.innerHTML = html;
+    }
+  });
+
+  return React.createElement(tagName, {
+    ref,
+    ...attributes,
+    style,
+  });
+});
 
 export function getChildSelector(selector: string, index: number) {
   return `${selector}-${index}`;
@@ -107,12 +163,21 @@ const RenderReactNode = React.memo(function ({
     }
 
     if (attributes['contenteditable'] === 'true') {
-      return createElement(tagName, {
-        key: performance.now(),
-        ...attributes,
-        style: getStyle(node.getAttribute('style')),
-        dangerouslySetInnerHTML: { __html: node.innerHTML },
-      });
+      // Use a stable key (the node's editable idx, falling back to the tree
+      // selector) so React keeps the same DOM element across re-renders. A
+      // changing key here would remount the element and destroy focus/selection
+      // whenever a toolbar command triggers a re-render.
+      const stableKey =
+        attributes[DATA_CONTENT_EDITABLE_IDX] || `contenteditable-${selector}`;
+      return (
+        <ContentEditableNode
+          key={stableKey}
+          tagName={tagName}
+          attributes={attributes}
+          style={getStyle(node.getAttribute('style'))}
+          html={node.innerHTML}
+        />
+      );
     }
 
     const reactNode = createElement(tagName, {

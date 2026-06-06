@@ -112,7 +112,7 @@ export const Social: IBlock<ISocial> = createBlock({
         'text-padding': '4px 4px 4px 0px',
         'icon-padding': '0px',
         'icon-size': '20px',
-        'container-background-color': '#ffffff',
+        'container-background-color': '',
       },
       children: [],
     };

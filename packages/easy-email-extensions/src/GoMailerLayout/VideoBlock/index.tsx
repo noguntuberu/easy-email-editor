@@ -1,5 +1,6 @@
 import {
   BasicType,
+  AdvancedType,
   IBlockData,
   createCustomBlock,
   mergeBlock,
@@ -38,7 +39,7 @@ const VIDEO_PLACEHOLDER_SRC = `data:image/svg+xml,${encodeURIComponent(
 export const VideoBlock = createCustomBlock<IVideoBlock>({
   name: 'Video',
   type: VideoBlockType,
-  validParentType: [BasicType.COLUMN, 'advanced_column' as any],
+  validParentType: [BasicType.COLUMN, BasicType.HERO, BasicType.WRAPPER, AdvancedType.COLUMN, AdvancedType.HERO, AdvancedType.WRAPPER],
   create: payload => {
     const defaultData: IVideoBlock = {
       type: VideoBlockType,
@@ -47,8 +48,8 @@ export const VideoBlock = createCustomBlock<IVideoBlock>({
         src: '',
         href: '',
         width: '600px',
-        height: '100px',
-        'container-background-color': '#ffffff',
+        height: 'auto',
+        'container-background-color': '',
       },
       children: [],
     };

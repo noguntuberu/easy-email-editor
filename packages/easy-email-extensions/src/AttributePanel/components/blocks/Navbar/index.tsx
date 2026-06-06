@@ -175,35 +175,19 @@ function NavbarLink({
           />
         </Grid.Row>
         <FontStyle name={`${focusIdx}.data.value.links.[${index}].font-style`} />
-        <Grid.Row>
-          <Grid.Col span={11}>
-            <TextField
-              prefix={<IconLink />}
-              label={<span>{t('Url')}</span>}
-              name={`${focusIdx}.data.value.links.[${index}].href`}
-            />
-          </Grid.Col>
-          <Grid.Col
-            offset={1}
-            span={11}
-          >
-            <SelectField
-              style={{ minWidth: 65 }}
-              label={t('Target')}
-              name={`${focusIdx}.data.value.links.[${index}].target`}
-              options={[
-                {
-                  value: '_blank',
-                  label: t('_blank'),
-                },
-                {
-                  value: '_self',
-                  label: t('_self'),
-                },
-              ]}
-            />
-          </Grid.Col>
-        </Grid.Row>
+        <TextField
+          prefix={<IconLink />}
+          label={<span>{t('Url')}</span>}
+          name={`${focusIdx}.data.value.links.[${index}].href`}
+        />
+        <SelectField
+          label={t('Target')}
+          name={`${focusIdx}.data.value.links.[${index}].target`}
+          options={[
+            { value: '_blank', label: t('_blank') },
+            { value: '_self', label: t('_self') },
+          ]}
+        />
         <NavbarLinkPadding
           key={index}
           name={`${focusIdx}.data.value.links.[${index}].padding`}

@@ -1,101 +1,28 @@
-import { IconFont } from '@go-mailer/easy-email-editor';
-import { Menu, Popover } from '@arco-design/web-react';
-import React, { useCallback } from 'react';
-import { ToolItem } from '../ToolItem';
+import React from 'react';
+import { SelectTool } from '../SelectTool';
 
 export interface HeadingProps {
   execCommand: (cmd: string, value: any) => void;
   getPopupContainer: () => HTMLElement;
 }
 
-export function Heading(props: HeadingProps) {
-  const list = [
-    {
-      value: 'H1',
-      label: 'Heading 1',
-    },
-    {
-      value: 'H2',
-      label: 'Heading 2',
-    },
-    {
-      value: 'H3',
-      label: 'Heading 3',
-    },
-    {
-      value: 'H4',
-      label: 'Heading 4',
-    },
-    {
-      value: 'H5',
-      label: 'Heading 5',
-    },
-    {
-      value: 'H6',
-      label: 'Heading 6',
-    },
-    {
-      value: 'P',
-      label: t('Paragraph'),
-    },
-  ];
+const HEADING_OPTIONS = [
+  { value: 'P', label: 'Paragraph', style: { fontSize: 13, fontWeight: 400 } },
+  { value: 'H1', label: 'Heading 1', style: { fontSize: 26, fontWeight: 700 } },
+  { value: 'H2', label: 'Heading 2', style: { fontSize: 22, fontWeight: 700 } },
+  { value: 'H3', label: 'Heading 3', style: { fontSize: 18, fontWeight: 700 } },
+  { value: 'H4', label: 'Heading 4', style: { fontSize: 16, fontWeight: 700 } },
+  { value: 'H5', label: 'Heading 5', style: { fontSize: 14, fontWeight: 700 } },
+  { value: 'H6', label: 'Heading 6', style: { fontSize: 12, fontWeight: 700 } },
+];
 
-  const { execCommand } = props;
-  const [visible, setVisible] = React.useState(false);
-
-  const onChange = useCallback(
-    (val: string) => {
-      execCommand('formatBlock', val);
-      setVisible(false);
-    },
-    [execCommand],
-  );
-
-  const onVisibleChange = useCallback((v: boolean) => {
-    setVisible(v);
-  }, []);
-
+export function Heading({ execCommand }: HeadingProps) {
   return (
-    <Popover
-      trigger='click'
-      color='#fff'
-      position='left'
-      className='easy-email-extensions-Tools-Popover'
-      popupVisible={visible}
-      onVisibleChange={onVisibleChange}
-      content={
-        <>
-          <div
-            style={{
-              maxWidth: 200,
-              maxHeight: 350,
-              overflowY: 'auto',
-              overflowX: 'hidden',
-            }}
-          >
-            <Menu
-              onClickMenuItem={onChange}
-              selectedKeys={[]}
-              style={{ border: 'none' }}
-            >
-              {list.map(item => (
-                <Menu.Item
-                  style={{ lineHeight: '30px', height: 30 }}
-                  key={item.value}
-                >
-                  {item.label}
-                </Menu.Item>
-              ))}
-            </Menu>
-          </div>
-        </>
-      }
-      getPopupContainer={props.getPopupContainer}
-    >
-      <ToolItem
-        title={t('Heading')}
-        icon={<IconFont iconName='icon-heading' />}
-      />
-    </Popover>
+    <SelectTool
+      placeholder={t('Heading')}
+      width={106}
+      options={HEADING_OPTIONS}
+      onChange={val => execCommand('formatBlock', val)}
+    />
   );
 }

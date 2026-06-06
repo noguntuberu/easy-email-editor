@@ -1,5 +1,5 @@
 import { Input, Popover, PopoverProps } from '@arco-design/web-react';
-import React, { useCallback, useContext, useMemo, useState } from 'react';
+import React, { useCallback, useContext, useMemo } from 'react';
 
 import { getImg } from '@extensions/AttributePanel/utils/getImg';
 import Color from 'color';
@@ -15,19 +15,10 @@ export interface ColorPickerProps extends PopoverProps {
   fixed?: boolean;
 }
 
-const getCollapseItemEle = (node: HTMLElement | null): HTMLElement => {
-  if (!node) return document.body;
-  if (node.classList.contains('arco-collapse-item')) {
-    return node;
-  }
-  return getCollapseItemEle(node.parentElement);
-};
 const transparentColor = 'rgba(0,0,0,0)';
 
 export function ColorPicker(props: ColorPickerProps) {
   const { addCurrentColor } = useContext(PresetColorsContext);
-  const [refEle, setRefEle] = useState<HTMLElement | null>(null);
-
   const { value = '', onChange, children, showInput = true } = props;
 
   const onInputChange = useCallback(
@@ -37,10 +28,6 @@ export function ColorPicker(props: ColorPickerProps) {
     },
     [addCurrentColor, onChange],
   );
-
-  const getPopupContainer = useCallback(() => {
-    return getCollapseItemEle(refEle);
-  }, [refEle]);
 
   const inputColor = useMemo(() => {
     if (props.value?.startsWith('#') && props.value?.length === 7)
@@ -69,12 +56,11 @@ export function ColorPicker(props: ColorPickerProps) {
             onChange={onInputChange}
           />
         )}
-        getPopupContainer={getPopupContainer}
+        getPopupContainer={() => document.body}
         {...props}
       >
         {children || (
           <div
-            ref={setRefEle}
             style={{
               display: 'inline-block',
               height: 32,

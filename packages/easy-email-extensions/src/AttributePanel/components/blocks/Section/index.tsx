@@ -8,6 +8,7 @@ import { Stack, useBlock, useFocusIdx } from '@go-mailer/easy-email-editor';
 import { BasicType, BlockManager } from '@go-mailer/easy-email-core';
 import { ClassName } from '../../attributes/ClassName';
 import { CollapseWrapper } from '../../attributes/CollapseWrapper';
+import { ColumnGap } from '../../attributes/ColumnGap';
 import { TextField } from '@extensions/components/Form';
 
 export function Section() {
@@ -76,6 +77,11 @@ export function Section() {
                 <TextField name={`${focusIdx}.attributes.full-width`} />
               </Grid.Col>
               <Grid.Col span={12} />
+            </Grid.Row>
+            <Grid.Row>
+              <Grid.Col span={24}>
+                <ColumnGap />
+              </Grid.Col>
             </Grid.Row>
 
             <Padding />

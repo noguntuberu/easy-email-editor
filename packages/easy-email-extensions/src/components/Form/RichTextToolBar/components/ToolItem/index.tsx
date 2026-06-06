@@ -16,6 +16,7 @@ export const ToolItem: React.FC<{
         tabIndex={-1}
         className='easy-email-extensions-emailToolItem'
         title={props.title}
+        onMouseDown={e => e.preventDefault()}
         onClick={props.onClick}
         style={props.style}
       >
@@ -29,6 +30,7 @@ export const ToolItem: React.FC<{
         tabIndex={-1}
         className={classnames('easy-email-extensions-emailToolItem', props.isActive && 'easy-email-extensions-emailToolItem-active')}
         title={props.title}
+        onMouseDown={e => e.preventDefault()}
         onClick={props.onClick}
         style={props.style}
       >

@@ -1,7 +1,7 @@
 import { PopoverProps, Tooltip } from '@arco-design/web-react';
 import React, { useCallback, useMemo } from 'react';
-import { IconFont } from '@go-mailer/easy-email-editor';
 import { ToolItem } from '../ToolItem';
+import { ItalicIcon } from '../icons';
 import { EMAIL_BLOCK_CLASS_NAME } from '@go-mailer/easy-email-core';
 import { useSelectionRange } from '@extensions/AttributePanel/hooks/useSelectionRange';
 
@@ -41,7 +41,7 @@ export function Italic(props: LinkProps) {
       <ToolItem
         title={t('Italic')}
         isActive={Boolean(node)}
-        icon={<IconFont iconName='icon-italic' />}
+        icon={<ItalicIcon />}
         onClick={onClick}
       />
     </Tooltip>

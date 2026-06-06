@@ -1,9 +1,10 @@
 import { Grid, PopoverProps, Space, Tooltip } from '@arco-design/web-react';
 import React, { useCallback, useMemo } from 'react';
 import { Form } from 'react-final-form';
-import { IconFont, Stack, TextStyle } from '@go-mailer/easy-email-editor';
+import { Stack, TextStyle } from '@go-mailer/easy-email-editor';
 import { SearchField, SwitchField } from '@extensions/components/Form';
 import { ToolItem } from '../ToolItem';
+import { LinkIcon } from '../icons';
 import { EMAIL_BLOCK_CLASS_NAME } from '@go-mailer/easy-email-core';
 
 export interface LinkParams {
@@ -134,7 +135,7 @@ export function Link(props: LinkProps) {
             <ToolItem
               isActive={Boolean(initialValues.link)}
               title={t('Link')}
-              icon={<IconFont iconName='icon-link' />}
+              icon={<LinkIcon />}
             />
           </Tooltip>
         );

@@ -25,7 +25,7 @@ export const Spacer: IBlock<ISpacer> = createBlock({
       },
       attributes: {
         height: '20px',
-        'container-background-color': '#ffffff',
+        'container-background-color': '',
       },
       children: [],
     };

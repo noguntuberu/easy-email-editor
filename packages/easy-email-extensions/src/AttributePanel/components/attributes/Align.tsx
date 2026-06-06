@@ -7,10 +7,36 @@ const ALIGN_OPTIONS = [
     value: 'left',
     label: 'Align left',
     icon: (
-      <svg width='15' height='13' viewBox='0 0 15 13' fill='none'>
-        <rect x='0' y='0' width='15' height='2' rx='1' fill='currentColor' />
-        <rect x='0' y='5.5' width='10' height='2' rx='1' fill='currentColor' />
-        <rect x='0' y='11' width='13' height='2' rx='1' fill='currentColor' />
+      <svg
+        width='15'
+        height='13'
+        viewBox='0 0 15 13'
+        fill='none'
+      >
+        <rect
+          x='0'
+          y='0'
+          width='15'
+          height='2'
+          rx='1'
+          fill='currentColor'
+        />
+        <rect
+          x='0'
+          y='5.5'
+          width='10'
+          height='2'
+          rx='1'
+          fill='currentColor'
+        />
+        <rect
+          x='0'
+          y='11'
+          width='13'
+          height='2'
+          rx='1'
+          fill='currentColor'
+        />
       </svg>
     ),
   },
@@ -18,10 +44,36 @@ const ALIGN_OPTIONS = [
     value: 'center',
     label: 'Align center',
     icon: (
-      <svg width='15' height='13' viewBox='0 0 15 13' fill='none'>
-        <rect x='0' y='0' width='15' height='2' rx='1' fill='currentColor' />
-        <rect x='2.5' y='5.5' width='10' height='2' rx='1' fill='currentColor' />
-        <rect x='1' y='11' width='13' height='2' rx='1' fill='currentColor' />
+      <svg
+        width='15'
+        height='13'
+        viewBox='0 0 15 13'
+        fill='none'
+      >
+        <rect
+          x='0'
+          y='0'
+          width='15'
+          height='2'
+          rx='1'
+          fill='currentColor'
+        />
+        <rect
+          x='2.5'
+          y='5.5'
+          width='10'
+          height='2'
+          rx='1'
+          fill='currentColor'
+        />
+        <rect
+          x='1'
+          y='11'
+          width='13'
+          height='2'
+          rx='1'
+          fill='currentColor'
+        />
       </svg>
     ),
   },
@@ -29,10 +81,73 @@ const ALIGN_OPTIONS = [
     value: 'right',
     label: 'Align right',
     icon: (
-      <svg width='15' height='13' viewBox='0 0 15 13' fill='none'>
-        <rect x='0' y='0' width='15' height='2' rx='1' fill='currentColor' />
-        <rect x='5' y='5.5' width='10' height='2' rx='1' fill='currentColor' />
-        <rect x='2' y='11' width='13' height='2' rx='1' fill='currentColor' />
+      <svg
+        width='15'
+        height='13'
+        viewBox='0 0 15 13'
+        fill='none'
+      >
+        <rect
+          x='0'
+          y='0'
+          width='15'
+          height='2'
+          rx='1'
+          fill='currentColor'
+        />
+        <rect
+          x='5'
+          y='5.5'
+          width='10'
+          height='2'
+          rx='1'
+          fill='currentColor'
+        />
+        <rect
+          x='2'
+          y='11'
+          width='13'
+          height='2'
+          rx='1'
+          fill='currentColor'
+        />
+      </svg>
+    ),
+  },
+  {
+    value: 'justify',
+    label: 'Justify',
+    icon: (
+      <svg
+        width='15'
+        height='13'
+        viewBox='0 0 15 13'
+        fill='none'
+      >
+        <rect
+          x='0'
+          y='0'
+          width='15'
+          height='2'
+          rx='1'
+          fill='currentColor'
+        />
+        <rect
+          x='0'
+          y='5.5'
+          width='15'
+          height='2'
+          rx='1'
+          fill='currentColor'
+        />
+        <rect
+          x='0'
+          y='11'
+          width='15'
+          height='2'
+          rx='1'
+          fill='currentColor'
+        />
       </svg>
     ),
   },
@@ -44,7 +159,14 @@ export function Align({ inline }: { inline?: boolean }) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-      <span style={{ fontSize: 11, fontWeight: 500, color: '#6b6660', fontFamily: 'Inter, sans-serif' }}>
+      <span
+        style={{
+          fontSize: 11,
+          fontWeight: 500,
+          color: '#6b6660',
+          fontFamily: 'Inter, sans-serif',
+        }}
+      >
         {t('Align')}
       </span>
       <div
@@ -79,10 +201,13 @@ export function Align({ inline }: { inline?: boolean }) {
                 transition: 'background 0.12s, color 0.12s, box-shadow 0.12s',
               }}
               onMouseEnter={e => {
-                if (!active) (e.currentTarget as HTMLButtonElement).style.background = 'rgba(26,24,20,0.05)';
+                if (!active)
+                  (e.currentTarget as HTMLButtonElement).style.background =
+                    'rgba(26,24,20,0.05)';
               }}
               onMouseLeave={e => {
-                if (!active) (e.currentTarget as HTMLButtonElement).style.background = 'transparent';
+                if (!active)
+                  (e.currentTarget as HTMLButtonElement).style.background = 'transparent';
               }}
             >
               {opt.icon}

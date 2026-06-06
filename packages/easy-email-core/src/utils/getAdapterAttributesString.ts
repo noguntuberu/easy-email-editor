@@ -30,6 +30,22 @@ export function getAdapterAttributesString(
     );
   }
 
+  // When `border` (shorthand) and separate `border-width`/`border-color` both exist,
+  // compose them into the full border shorthand that MJML expects.
+  if ('border' in attributes) {
+    const style = attributes['border'] || '';
+    const width = (attributes as any)['border-width'] || '';
+    const color = (attributes as any)['border-color'] || '';
+    if (style === 'none') {
+      attributes['border'] = 'none';
+    } else {
+      const composed = [width, style, color].filter(Boolean).join(' ');
+      if (composed) attributes['border'] = composed;
+    }
+    delete (attributes as any)['border-width'];
+    delete (attributes as any)['border-color'];
+  }
+
   let attributeStr = '';
   for (let key in attributes) {
     const keyName = key as keyof typeof attributes;

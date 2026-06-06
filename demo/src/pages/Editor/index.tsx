@@ -146,7 +146,14 @@ export default function Editor() {
 
   return (
     <ConfigProvider locale={enUS}>
-      <div style={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          height: '100vh',
+          overflow: 'hidden',
+        }}
+      >
         <style>{blueTheme}</style>
         <EmailEditorProvider
           height='calc(100vh - 54px)'

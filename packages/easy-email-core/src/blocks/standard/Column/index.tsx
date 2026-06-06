@@ -10,6 +10,8 @@ export type IColumn = IBlockData<
   {
     'background-color'?: string;
     border?: string;
+    'border-width'?: string;
+    'border-color'?: string;
     'border-radius'?: string;
     'inner-border'?: string;
     'inner-border-radius'?: string;

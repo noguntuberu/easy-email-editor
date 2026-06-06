@@ -26,6 +26,8 @@ export type IImage = IBlockData<{
   href?: string;
   target?: string;
   border?: string;
+  'border-width'?: string;
+  'border-color'?: string;
   height?: string;
   'text-decoration'?: string;
   'text-transform'?: CSSProperties['textTransform'];
@@ -48,10 +50,10 @@ export const Image: IBlock<IImage> = createBlock({
       },
       attributes: {
         align: 'center',
-        height: '100px',
+        height: 'auto',
         padding: '10px 25px 10px 25px',
         src: '',
-        'container-background-color': '#ffffff',
+        'container-background-color': '',
         width: '600px',
       },
       children: [],

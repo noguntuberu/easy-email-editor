@@ -133,19 +133,23 @@ export default function enhancer<P extends { onChange?: (...rest: any) => any }>
             // eslint-disable-next-line react-hooks/exhaustive-deps
             const debounceCallbackChange = useMemo(
               () =>
-                debounce(
-                  (val: any) => {
-                    onChangeRef.current(val);
-                    onBlurRef.current();
-                    isPendingRef.current = false;
-                  },
-                  debounceTime,
-                ),
+                debounce((val: any) => {
+                  onChangeRef.current(val);
+                  onBlurRef.current();
+                  isPendingRef.current = false;
+                }, debounceTime),
               [debounceTime], // stable — does not depend on onChange/onBlur
             );
 
-            // Cancel any pending debounce when the field unmounts.
-            useEffect(() => () => debounceCallbackChange.cancel(), [debounceCallbackChange]);
+            // Commit (flush) any pending debounce when the field unmounts so an
+            // in-flight edit is never silently dropped. The panel can remount at
+            // unpredictable times (e.g. when a remote image finishes loading and
+            // the canvas re-renders); cancelling here caused erratic value resets
+            // where the user had to re-enter the value or press undo.
+            useEffect(
+              () => () => debounceCallbackChange.flush(),
+              [debounceCallbackChange],
+            );
 
             const onFieldChange: P['onChange'] = useCallback(
               (e: any) => {
@@ -166,8 +170,13 @@ export default function enhancer<P extends { onChange?: (...rest: any) => any }>
               if (changeOnBlur) {
                 onChangeRef.current(currentValueRef.current);
                 onBlurRef.current();
+              } else {
+                // Commit any pending edit immediately on blur instead of waiting
+                // out the debounce window, which narrows the race against async
+                // re-renders (e.g. remote image loads) that could remount the field.
+                debounceCallbackChange.flush();
               }
-            }, []);
+            }, [debounceCallbackChange]);
 
             useEffect(() => {
               // Skip sync while the user has an uncommitted edit in flight.

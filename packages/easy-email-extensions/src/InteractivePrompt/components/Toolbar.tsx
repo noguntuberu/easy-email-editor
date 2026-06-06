@@ -4,7 +4,6 @@ import {
   useBlock,
   useFocusIdx,
   useEditorProps,
-  isTextBlock,
 } from '@go-mailer/easy-email-editor';
 import { classnames } from '@extensions/utils/classnames';
 import { useAddToCollection } from '@extensions/hooks/useAddToCollection';
@@ -17,7 +16,6 @@ export function Toolbar() {
   const props = useEditorProps();
 
   const isPage = focusBlock?.type === BasicType.PAGE;
-  const isText = isTextBlock(focusBlock?.type);
 
   const handleMoveUp = () => {
     moveBlock(focusIdx, getSiblingIdx(focusIdx, -1));
@@ -55,7 +53,6 @@ export function Toolbar() {
     setFocusIdx(getParentIdx(focusIdx)!);
   };
 
-  if (isText) return null;
   return (
     <>
       <div

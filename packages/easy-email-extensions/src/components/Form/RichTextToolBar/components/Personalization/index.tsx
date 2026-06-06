@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react';
 
 import { Menu, Popover } from '@arco-design/web-react';
-import { IconFont } from '@go-mailer/easy-email-editor';
+import { PersonalizationIcon } from '../icons';
 import styleText from '../../styles/ToolsPopover.css?inline';
 import { usePersonalization } from '@extensions/hooks/usePersonalization';
 
@@ -100,10 +100,7 @@ export function Personalization(props: FontFamilyProps) {
         }}
         title={t('Add personalization')}
       >
-        <IconFont
-          iconName='icon-personalization'
-          style={{ fontSize: 12 }}
-        />
+        <PersonalizationIcon size={12} />
         {t('Personalize')}
       </button>
     </Popover>

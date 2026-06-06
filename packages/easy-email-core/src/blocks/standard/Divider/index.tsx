@@ -36,7 +36,7 @@ export const Divider = createBlock<IDivider>({
         'border-style': 'solid',
         'border-color': '#C9CCCF',
         padding: '10px 0px 10px 0px',
-        'container-background-color': '#ffffff',
+        'container-background-color': '',
       },
       children: [],
     };

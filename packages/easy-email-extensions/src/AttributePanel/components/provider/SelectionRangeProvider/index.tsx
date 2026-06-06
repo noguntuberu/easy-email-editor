@@ -19,17 +19,21 @@ export const SelectionRangeProvider: React.FC<{
   useEffect(() => {
     const onSelectionChange = () => {
       try {
+        // shadowRoot.getSelection() is the same Selection object that
+        // document.execCommand reads when a shadow DOM contenteditable is
+        // focused — use it here so saved ranges round-trip correctly.
         const range = (getShadowRoot() as any).getSelection().getRangeAt(0);
         if (range) {
           const toolbar = getShadowRoot().getElementById(RICH_TEXT_TOOL_BAR);
           if (toolbar && toolbar.contains(range.commonAncestorContainer)) return;
           setSelectionRange(range);
         }
-      } catch (error) {}
+      } catch (error) {
+        // getRangeAt throws when there is no selection — keep the last saved range
+      }
     };
 
     document.addEventListener('selectionchange', onSelectionChange);
-
     return () => {
       document.removeEventListener('selectionchange', onSelectionChange);
     };

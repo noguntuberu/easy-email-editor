@@ -16,6 +16,8 @@ export type ISection = IBlockData<
     'background-size'?: string;
     'background-url'?: string;
     border?: string;
+    'border-width'?: string;
+    'border-color'?: string;
     'border-radius'?: string;
     direction?: 'ltr' | 'rtl';
     'full-width'?: 'ltr' | 'rtl';

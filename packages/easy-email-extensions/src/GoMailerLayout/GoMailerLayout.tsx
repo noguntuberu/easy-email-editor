@@ -7,7 +7,7 @@ import {
   useFocusIdx,
 } from '@go-mailer/easy-email-editor';
 import { AdvancedType, BlockManager, getPageIdx } from '@go-mailer/easy-email-core';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { InteractivePrompt } from '../InteractivePrompt';
 import { MergeTagBadgePrompt } from '../MergeTagBadgePrompt';
 import { AttributePanel } from '../AttributePanel';
@@ -22,6 +22,7 @@ import { presetBlocks } from './PresetBlocks';
 import { VideoBlock, VideoBlockType } from './VideoBlock';
 import { VideoPanel } from './VideoBlock/Panel';
 import { BlockAttributeConfigurationManager } from '../AttributePanel/utils/BlockAttributeConfigurationManager';
+import { RICH_TEXT_TOOLBAR_SLOT_ID } from '../constants';
 
 // eslint-disable-next-line quotes
 const FONT = "'Inter', 'DM Sans', -apple-system, sans-serif";
@@ -221,6 +222,7 @@ export interface GoMailerLayoutProps extends ExtensionProps {
   showSourceCode?: boolean;
   jsonReadOnly?: boolean;
   mjmlReadOnly?: boolean;
+  canvasBackground?: string;
 }
 
 export const GoMailerLayout: React.FC<GoMailerLayoutProps> = props => {
@@ -235,16 +237,22 @@ export const GoMailerLayout: React.FC<GoMailerLayoutProps> = props => {
     jsonReadOnly = false,
     mjmlReadOnly = true,
     categories = defaultCategories,
+    canvasBackground,
   } = props;
 
   const [panelOpen, setPanelOpen] = useState(false);
   const [panelInited, setPanelInited] = useState(false);
   const { activeTab, setActiveTab } = useActiveTab();
+  // Prevents the panel from auto-opening on load or after the user explicitly closes it
+  const panelSuppressedRef = useRef(true);
 
-  // Open panel when a real block is focused; close when focus returns to page root
   useEffect(() => {
     const isRealBlock = Boolean(focusIdx) && focusIdx !== getPageIdx();
     if (isRealBlock) {
+      panelSuppressedRef.current = false;
+      setPanelOpen(true);
+      setPanelInited(true);
+    } else if (focusIdx === getPageIdx() && !panelSuppressedRef.current) {
       setPanelOpen(true);
       setPanelInited(true);
     } else {
@@ -268,7 +276,7 @@ export const GoMailerLayout: React.FC<GoMailerLayoutProps> = props => {
         {/* ── Main stage ── */}
         <div
           className={styles.stage}
-          style={{ height: containerHeight }}
+          style={{ height: containerHeight, ...(canvasBackground ? { backgroundColor: canvasBackground } : {}) }}
         >
           {/* ── Left blocks panel (always visible) ── */}
           <div
@@ -285,13 +293,23 @@ export const GoMailerLayout: React.FC<GoMailerLayoutProps> = props => {
           <div
             className={styles.canvasWrap}
             onClick={(e: React.MouseEvent) => {
+              // Don't treat toolbar slot clicks as canvas clicks — prevents
+              // native <select> dropdowns from flickering on open
+              const toolbarSlot = document.getElementById(RICH_TEXT_TOOLBAR_SLOT_ID);
+              if (toolbarSlot?.contains(e.target as Node)) return;
+
               const path = (e.nativeEvent as MouseEvent).composedPath();
               const hitBlock = path.find(
                 el => el instanceof Element &&
                   (el as Element).classList?.contains('email-block') &&
                   !(el as Element).classList?.contains('node-type-page'),
               );
-              if (!hitBlock) setFocusIdx(getPageIdx());
+              if (!hitBlock) {
+                panelSuppressedRef.current = false;
+                setFocusIdx(getPageIdx());
+                setPanelOpen(true);
+                setPanelInited(true);
+              }
             }}
           >
             {/* Floating toolbar — mode tabs + undo/redo */}
@@ -388,6 +406,12 @@ export const GoMailerLayout: React.FC<GoMailerLayoutProps> = props => {
               </div>
             </div>
 
+            {/* Rich text toolbar slot — portaled into by RichTextToolBar when a text block is focused */}
+            <div
+              id={RICH_TEXT_TOOLBAR_SLOT_ID}
+              style={{ flexShrink: 0, display: 'flex', justifyContent: 'stretch', marginTop: 10 }}
+            />
+
             {/* Email canvas */}
             <div style={{ flex: 1, minHeight: 0 }}>{props.children}</div>
           </div>
@@ -403,6 +427,7 @@ export const GoMailerLayout: React.FC<GoMailerLayoutProps> = props => {
                 <button
                   className={styles.cpClose}
                   onClick={() => {
+                    panelSuppressedRef.current = true;
                     setFocusIdx(getPageIdx());
                     setPanelOpen(false);
                   }}

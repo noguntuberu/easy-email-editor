@@ -3,7 +3,7 @@ import React, { useCallback } from 'react';
 import { MergeTags as MergeTagsOptions } from '@extensions/AttributePanel';
 import { Popover } from '@arco-design/web-react';
 import { ToolItem } from '../ToolItem';
-import { IconFont } from '@go-mailer/easy-email-editor';
+import { MergeTagsIcon } from '../icons';
 
 export interface MergeTagsProps {
   execCommand: (cmd: string, value: any) => void;
@@ -51,7 +51,7 @@ export function MergeTags(props: MergeTagsProps) {
     >
       <ToolItem
         title={t('Merge tag')}
-        icon={<IconFont iconName='icon-merge-tags' />}
+        icon={<MergeTagsIcon />}
       />
     </Popover>
   );

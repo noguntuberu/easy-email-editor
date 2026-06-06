@@ -1,7 +1,7 @@
 import { PopoverProps, Tooltip } from '@arco-design/web-react';
 import React, { useCallback, useMemo } from 'react';
-import { IconFont } from '@go-mailer/easy-email-editor';
 import { ToolItem } from '../ToolItem';
+import { UnlinkIcon } from '../icons';
 import { EMAIL_BLOCK_CLASS_NAME } from '@go-mailer/easy-email-core';
 
 export interface LinkParams {
@@ -55,7 +55,7 @@ export function Unlink(props: LinkProps) {
     >
       <ToolItem
         title={t('Unlink')}
-        icon={<IconFont iconName='icon-unlink' />}
+        icon={<UnlinkIcon />}
         onClick={onUnlink}
       />
     </Tooltip>

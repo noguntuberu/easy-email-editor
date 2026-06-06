@@ -19,20 +19,21 @@ import { IconFont } from '@go-mailer/easy-email-editor';
 import { HtmlEditor } from '../../UI/HtmlEditor';
 import { ClassName } from '../../attributes/ClassName';
 import { CollapseWrapper } from '../../attributes/CollapseWrapper';
+import { Border } from '../../attributes/Border';
 
 export function Text() {
   const [visible, setVisible] = useState(false);
 
   return (
     <AttributesPanelWrapper
-      extra={
+      extra={(
         <Tooltip content={t('Html mode')}>
           <Button
             onClick={() => setVisible(true)}
             icon={<IconFont iconName='icon-html' />}
           />
         </Tooltip>
-      }
+      )}
     >
       <CollapseWrapper defaultActiveKey={['0', '1', '2']}>
         <Collapse.Item
@@ -121,6 +122,12 @@ export function Text() {
               />
             </Grid.Row>
           </Space>
+        </Collapse.Item>
+        <Collapse.Item
+          name='3'
+          header={t('Border')}
+        >
+          <Border />
         </Collapse.Item>
         <Collapse.Item
           name='4'

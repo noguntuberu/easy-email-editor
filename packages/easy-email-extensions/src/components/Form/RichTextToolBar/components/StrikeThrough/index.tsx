@@ -1,7 +1,7 @@
 import { PopoverProps, Tooltip } from '@arco-design/web-react';
 import React, { useCallback, useMemo } from 'react';
-import { IconFont } from '@go-mailer/easy-email-editor';
 import { ToolItem } from '../ToolItem';
+import { StrikeThroughIcon } from '../icons';
 import { EMAIL_BLOCK_CLASS_NAME } from '@go-mailer/easy-email-core';
 import { useSelectionRange } from '@extensions/AttributePanel/hooks/useSelectionRange';
 
@@ -42,7 +42,7 @@ export function StrikeThrough(props: LinkProps) {
       <ToolItem
         title={t('Strikethrough')}
         isActive={Boolean(node)}
-        icon={<IconFont iconName='icon-strikethrough' />}
+        icon={<StrikeThroughIcon />}
         onClick={onClick}
       />
     </Tooltip>

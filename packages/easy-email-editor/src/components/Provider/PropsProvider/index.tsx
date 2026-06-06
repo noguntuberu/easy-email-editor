@@ -31,6 +31,7 @@ export enum AvailableTools {
   HorizontalRule = 'horizontalRule',
   Personalization = 'personalization',
   RemoveFormat = 'removeFormat',
+  FontSizeControl = 'fontSizeControl',
 }
 
 export interface PropsProviderProps {

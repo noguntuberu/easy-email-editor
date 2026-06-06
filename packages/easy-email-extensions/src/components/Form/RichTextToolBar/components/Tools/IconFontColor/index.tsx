@@ -1,5 +1,5 @@
 import { ColorPicker } from '@extensions/components/Form/ColorPicker';
-import { IconFont } from '@go-mailer/easy-email-editor';
+import { FontColorIcon } from '../../icons';
 import React, { useMemo } from 'react';
 import { ToolItem } from '../../ToolItem';
 
@@ -38,9 +38,8 @@ export function IconFontColor({
               position: 'relative',
             }}
           >
-            <IconFont
+            <FontColorIcon
               size={12}
-              iconName='icon-font-color'
               style={{ position: 'relative', top: '-1px' }}
             />
             <div

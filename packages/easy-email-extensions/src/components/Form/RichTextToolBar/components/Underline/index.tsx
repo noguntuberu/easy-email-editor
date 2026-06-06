@@ -1,7 +1,7 @@
 import { PopoverProps, Tooltip } from '@arco-design/web-react';
 import React, { useCallback, useMemo } from 'react';
-import { IconFont } from '@go-mailer/easy-email-editor';
 import { ToolItem } from '../ToolItem';
+import { UnderlineIcon } from '../icons';
 import { EMAIL_BLOCK_CLASS_NAME } from '@go-mailer/easy-email-core';
 import { useSelectionRange } from '@extensions/AttributePanel/hooks/useSelectionRange';
 
@@ -41,7 +41,7 @@ export function Underline(props: LinkProps) {
       <ToolItem
         title={t('Underline')}
         isActive={Boolean(node)}
-        icon={<IconFont iconName='icon-underline' />}
+        icon={<UnderlineIcon />}
         onClick={onClick}
       />
     </Tooltip>

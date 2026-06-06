@@ -29,4 +29,5 @@ export { NavbarLinkPadding } from './NavbarLinkPadding';
 export { BorderWidth } from './BorderWidth';
 export { FontWeight } from './FontWeight';
 export { Padding } from './Padding';
+export { ColumnGap } from './ColumnGap';
 export { ClassName } from './ClassName';

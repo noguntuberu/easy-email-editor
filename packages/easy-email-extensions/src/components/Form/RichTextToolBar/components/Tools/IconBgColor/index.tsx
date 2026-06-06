@@ -1,5 +1,5 @@
 import { ColorPicker } from '@extensions/components/Form/ColorPicker';
-import { IconFont } from '@go-mailer/easy-email-editor';
+import { BgColorIcon } from '../../icons';
 import React, { useMemo } from 'react';
 import { ToolItem } from '../../ToolItem';
 
@@ -39,9 +39,8 @@ export function IconBgColor({
               position: 'relative',
             }}
           >
-            <IconFont
+            <BgColorIcon
               size={12}
-              iconName='icon-bg-color'
               style={{ position: 'relative', top: '-1px' }}
             />
             <div

@@ -21,6 +21,12 @@ const options = [
       return t('Right');
     },
   },
+  {
+    value: 'justify',
+    get label() {
+      return t('Justify');
+    },
+  },
 ];
 
 export function TextAlign({ name }: { name?: string }) {
