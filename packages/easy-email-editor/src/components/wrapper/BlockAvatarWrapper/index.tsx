@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef } from 'react';
-import { BlockType, getChildIdx } from '@go-mailer/easy-email-core';
+import { BlockType, getChildIdx, getValueByIdx } from '@go-mailer/easy-email-core';
 import { useHoverIdx } from '@/hooks/useHoverIdx';
 import { useDataTransfer } from '@/hooks/useDataTransfer';
 import { isUndefined } from 'lodash';
@@ -16,7 +16,7 @@ export type BlockAvatarWrapperProps = {
 
 export const BlockAvatarWrapper: React.FC<BlockAvatarWrapperProps> = props => {
   const { type, children, payload, action = 'add', idx } = props;
-  const { addBlock, moveBlock, values } = useBlock();
+  const { addBlock, moveBlockById, values } = useBlock();
   const { setIsDragging, setHoverIdx } = useHoverIdx();
   const { setDataTransfer, dataTransfer } = useDataTransfer();
   const ref = useRef<HTMLDivElement>(null);
@@ -30,16 +30,17 @@ export const BlockAvatarWrapper: React.FC<BlockAvatarWrapperProps> = props => {
           payload,
         });
       } else {
+        const sourceId = idx ? getValueByIdx(values, idx)?.id : undefined;
         setDataTransfer({
           type: type,
           action,
-          sourceIdx: idx,
+          sourceId,
         });
       }
 
       setIsDragging(true);
     },
-    [action, idx, payload, setDataTransfer, setIsDragging, type],
+    [action, idx, payload, setDataTransfer, setIsDragging, type, values],
   );
 
   const onDragEnd = useCallback(() => {
@@ -56,12 +57,12 @@ export const BlockAvatarWrapper: React.FC<BlockAvatarWrapperProps> = props => {
     } else {
       if (
         idx &&
-        !isUndefined(dataTransfer.sourceIdx) &&
+        !isUndefined(dataTransfer.sourceId) &&
         !isUndefined(dataTransfer.parentIdx) &&
         !isUndefined(dataTransfer.positionIndex)
       ) {
-        moveBlock(
-          dataTransfer.sourceIdx,
+        moveBlockById(
+          dataTransfer.sourceId,
           getChildIdx(dataTransfer.parentIdx, dataTransfer.positionIndex),
         );
       }
@@ -70,7 +71,7 @@ export const BlockAvatarWrapper: React.FC<BlockAvatarWrapperProps> = props => {
     action,
     addBlock,
     idx,
-    moveBlock,
+    moveBlockById,
     dataTransfer,
     payload,
     setHoverIdx,

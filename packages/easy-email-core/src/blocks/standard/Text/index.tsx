@@ -103,8 +103,7 @@ export const Text = createBlock<IText>({
         ? `<div style="${wrapperStyles.join(';')}">${data.data.value.content}</div>`
         : data.data.value.content;
 
-    // Strip border attrs (mj-text ignores them). Also zero out padding when a
-    // border is active so the outer td doesn't add unwanted space outside the border.
+    // Strip border attrs (mj-text ignores them).
     const stripKeys = [
       'border',
       'border-width',
@@ -115,10 +114,15 @@ export const Text = createBlock<IText>({
       'border-bottom',
       'border-left',
     ];
-    if (hasBorder) stripKeys.push('padding');
     const cleanAttrs = Object.fromEntries(
       Object.entries(data.attributes).filter(([k]) => !stripKeys.includes(k)),
     ) as IText['attributes'];
+    // When a border is active, the padding has been moved inside the border div
+    // above. Force the outer mj-text padding to 0 — removing the attribute is not
+    // enough because MJML falls back to its default mj-text padding (10px 25px),
+    // which would push the border inward, leaving a gap between the block edge
+    // and the border.
+    if (hasBorder) (cleanAttrs as any).padding = '0px';
     const cleanParams = { ...params, data: { ...data, attributes: cleanAttrs } };
 
     return (

@@ -35,7 +35,9 @@ import { Space } from '@arco-design/web-react';
 import { getBlockTitle } from '@extensions/utils/getBlockTitle';
 
 export interface IBlockDataWithId extends IBlockData {
-  id: string;
+  // Positional idx path for this tree node, distinct from IBlockData.id
+  // (the block's stable content identity).
+  idx: string;
   icon?: React.ReactElement;
   parent: IBlockDataWithId | null;
   children: IBlockDataWithId[];
@@ -64,13 +66,13 @@ export function BlockLayer(props: BlockLayerProps) {
   } | null>(null);
 
   const onToggleVisible = useCallback(
-    ({ id }: IBlockDataWithId, e: React.MouseEvent) => {
+    ({ idx }: IBlockDataWithId, e: React.MouseEvent) => {
       e.stopPropagation();
-      const blockData = get(valueRef.current, id) as IBlockData | null;
+      const blockData = get(valueRef.current, idx) as IBlockData | null;
 
-      if (blockData) {
+      if (blockData?.data) {
         blockData.data.hidden = !Boolean(blockData.data.hidden);
-        setValueByIdx(id, blockData);
+        setValueByIdx(idx, blockData);
       }
     },
     [setValueByIdx, valueRef],
@@ -82,10 +84,10 @@ export function BlockLayer(props: BlockLayerProps) {
       const title = propsRenderTitle ? propsRenderTitle(data) : getBlockTitle(data);
       return (
         <div
-          data-tree-idx={data.id}
+          data-tree-idx={data.idx}
           className={classnames(
             styles.title,
-            !isPage && getNodeIdxClassName(data.id),
+            !isPage && getNodeIdxClassName(data.idx),
             !isPage && 'email-block',
           )}
         >
@@ -125,12 +127,13 @@ export function BlockLayer(props: BlockLayerProps) {
     const copyData = cloneDeep(pageData) as IBlockDataWithId;
     const loop = (
       item: IBlockDataWithId,
-      id: string,
+      idx: string,
       parent: IBlockDataWithId | null,
     ) => {
-      item.id = id;
+      item.idx = idx;
       item.parent = parent;
-      item.children.map((child, index) => loop(child, getChildIdx(id, index), item));
+      item.children = (item.children || []).filter(Boolean);
+      item.children.map((child, index) => loop(child, getChildIdx(idx, index), item));
     };
 
     loop(copyData, getPageIdx(), null);

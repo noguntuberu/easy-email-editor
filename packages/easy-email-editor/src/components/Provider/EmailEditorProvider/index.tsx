@@ -1,7 +1,9 @@
 import { IEmailTemplate } from '@/typings';
 import { Form, useForm, useFormState, useField } from 'react-final-form';
 import arrayMutators from 'final-form-arrays';
+import { cloneDeep, isEqual } from 'lodash';
 import React, { useMemo, useEffect, useState } from 'react';
+import { backfillBlockIds } from '@go-mailer/easy-email-core';
 import { BlocksProvider } from '..//BlocksProvider';
 import { HoverIdxProvider } from '../HoverIdxProvider';
 import { PropsProvider, PropsProviderProps } from '../PropsProvider';
@@ -34,7 +36,9 @@ export const EmailEditorProvider = <T extends any>(
     return {
       subject: data.subject,
       subTitle: data.subTitle,
-      content: data.content,
+      // Templates saved before block ids existed are backfilled here, on a
+      // clone so the caller's own data object is left untouched.
+      content: data.content && backfillBlockIds(cloneDeep(data.content)),
     };
   }, [data]);
 
@@ -52,6 +56,8 @@ export const EmailEditorProvider = <T extends any>(
       initialValues={initialValues}
       onSubmit={onSubmit}
       enableReinitialize
+      keepDirtyOnReinitialize
+      initialValuesEqual={isEqual}
       validate={validationSchema}
       mutators={{ ...arrayMutators, setFieldTouched: setFieldTouched as any }}
       subscription={{ submitting: true, pristine: true }}

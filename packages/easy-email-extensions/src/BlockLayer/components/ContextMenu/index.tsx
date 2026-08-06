@@ -29,7 +29,7 @@ export function ContextMenu({
   };
 }) {
   const { blockData, left, top } = contextMenuData;
-  const idx = blockData.id;
+  const idx = blockData.idx;
   const { modal, modalVisible, setModalVisible } = useAddToCollection();
   const props = useEditorProps();
   const ref = useRef<HTMLDivElement>(null);

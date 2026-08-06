@@ -1,6 +1,7 @@
 import { BlockType } from './../constants';
 import { IBlock, IBlockData } from '@core/typings';
 import { get, isString } from 'lodash';
+import { v4 as uuidv4 } from 'uuid';
 import { ancestorOf } from './ancestorOf';
 import { BlockManager } from './BlockManager';
 
@@ -35,7 +36,8 @@ export function getNodeTypeFromClassName(
 }
 
 export const getIndexByIdx = (idx: string) => {
-  return Number(/\.\[(\d+)\]$/.exec(idx)?.[1]) || 0;
+  const match = /\.\[(\d+)\]$/.exec(idx);
+  return match ? Number(match[1]) : -1;
 };
 
 export const getParentIdx = (idx: string) => {
@@ -55,6 +57,39 @@ export const getParentByIdx = <T extends IBlockData = IBlockData>(
   idx: string
 ): T | null => {
   return get(values, getParentIdx(idx) || '');
+};
+
+export const getIdxById = (
+  values: { content: IBlockData },
+  id: string
+): string | null => {
+  const walk = (node: IBlockData | undefined, idx: string): string | null => {
+    if (!node) return null;
+    if (node.id === id) return idx;
+    for (let i = 0; i < (node.children || []).length; i++) {
+      const found = walk(node.children[i], getChildIdx(idx, i));
+      if (found) return found;
+    }
+    return null;
+  };
+  return walk(values.content, getPageIdx());
+};
+
+// Assigns a fresh id to every node in the subtree, used when duplicating a
+// block so the copy doesn't share ids with the original.
+export const regenerateBlockIds = <T extends IBlockData>(node: T): T => {
+  if (!node) return node;
+  node.id = uuidv4();
+  (node.children || []).forEach((child) => regenerateBlockIds(child));
+  return node;
+};
+
+// Backfills missing ids for templates saved before ids were introduced.
+export const backfillBlockIds = <T extends IBlockData>(node: T): T => {
+  if (!node) return node;
+  if (!node.id) node.id = uuidv4();
+  (node.children || []).forEach((child) => backfillBlockIds(child));
+  return node;
 };
 
 export const getSiblingIdx = (sourceIndex: string, num: number) => {

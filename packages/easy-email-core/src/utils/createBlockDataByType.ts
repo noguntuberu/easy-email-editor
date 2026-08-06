@@ -1,5 +1,6 @@
 import { IBlockData, RecursivePartial } from '@core/typings';
 import { BlockManager } from './BlockManager';
+import { backfillBlockIds } from './block';
 
 export function createBlockDataByType<T extends IBlockData>(
   type: string,
@@ -7,7 +8,7 @@ export function createBlockDataByType<T extends IBlockData>(
 ): IBlockData {
   const component = BlockManager.getBlockByType(type);
   if (component) {
-    return component.create(payload as any);
+    return backfillBlockIds(component.create(payload as any));
   }
   throw new Error(`No match \`${type}\` block`);
 }

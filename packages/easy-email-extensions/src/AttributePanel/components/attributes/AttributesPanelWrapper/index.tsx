@@ -14,7 +14,7 @@ export const AttributesPanelWrapper: React.FC<AttributesPanelWrapper> = props =>
 
   const onChangeHidden = useCallback(
     (val: string | boolean) => {
-      if (!focusBlock) return;
+      if (!focusBlock?.data) return;
       focusBlock.data.hidden = val as any;
       setFocusBlock({ ...focusBlock });
     },
@@ -35,7 +35,7 @@ function EyeIcon() {
 
   const onToggleVisible = useCallback(
     (e: React.MouseEvent) => {
-      if (!focusBlock) return null;
+      if (!focusBlock?.data) return null;
       e.stopPropagation();
       setFocusBlock({
         ...focusBlock,
@@ -48,7 +48,7 @@ function EyeIcon() {
     [focusBlock, setFocusBlock],
   );
 
-  if (!focusBlock) return null;
+  if (!focusBlock?.data) return null;
 
   if (focusBlock.type === BasicType.PAGE) return null;
 

@@ -5,7 +5,7 @@ import { debounce } from 'lodash';
 import { transparentImage } from './transparentImage';
 
 interface TreeNode<T> {
-  id: string;
+  idx: string;
   children?: T[];
 }
 
@@ -45,7 +45,7 @@ img.height = 0;
 img.src = transparentImage;
 
 const fileNames = {
-  key: 'id',
+  key: 'idx',
 };
 
 export function BlockTree<T extends TreeNode<T>>(props: BlockTreeProps<T>) {
@@ -80,7 +80,7 @@ export function BlockTree<T extends TreeNode<T>>(props: BlockTreeProps<T>) {
     if (props.defaultExpandAll) {
       const keys: string[] = [];
       const loop = (data: T) => {
-        keys.push(data.id);
+        keys.push(data.idx);
         data.children?.forEach(loop);
       };
       treeDataRef.current.forEach(loop);

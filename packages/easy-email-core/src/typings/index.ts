@@ -25,6 +25,7 @@ export interface IBlockData<
   Attr extends Record<string, string> = any,
   Data extends { [key: string]: any } = any
 > {
+  id?: string;
   title?: string;
   type: string;
   data: {

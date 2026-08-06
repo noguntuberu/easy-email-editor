@@ -14,7 +14,7 @@ export interface DataTransfer {
   action: 'add' | 'move';
   positionIndex?: number;
   parentIdx?: string;
-  sourceIdx?: string;
+  sourceId?: string;
 }
 
 export const HoverIdxContext = React.createContext<{

@@ -1,6 +1,7 @@
 import {
   BasicType,
   IBlockData,
+  getIdxById,
   getIndexByIdx,
   getPageIdx,
   getParentByIdx,
@@ -8,6 +9,7 @@ import {
   getValueByIdx,
   BlockManager,
   createBlockDataByType,
+  regenerateBlockIds,
 } from '@go-mailer/easy-email-core';
 import { cloneDeep, debounce, get } from 'lodash';
 import { useCallback, useContext } from 'react';
@@ -84,7 +86,7 @@ export function useBlock() {
       if (params.canReplace) {
         const parentIndex = getIndexByIdx(parentIdx);
         const upParent = getParentByIdx(values, parentIdx);
-        if (upParent) {
+        if (upParent && parentIndex !== -1) {
           upParent.children.splice(parentIndex, 1, child);
 
           return change(getParentIdx(parentIdx)!, { ...upParent });
@@ -127,7 +129,9 @@ export function useBlock() {
       const destinationParent = getValueByIdx(values, destinationParentIdx)!;
 
       const sourceIndex = getIndexByIdx(sourceIdx);
+      if (sourceIndex === -1) return;
       let [removed] = sourceParent.children.splice(sourceIndex, 1);
+      if (!removed) return;
       if (autoComplete) {
         const autoCompletePaths = BlockManager.getAutoCompletePath(
           source.type,
@@ -146,6 +150,7 @@ export function useBlock() {
       }
 
       const positionIndex = getIndexByIdx(destinationIdx);
+      if (positionIndex === -1) return;
       if (sourceParent === destinationParent) {
         destinationParent.children.splice(positionIndex, 0, removed);
 
@@ -172,6 +177,18 @@ export function useBlock() {
     [autoComplete, change, getState, setFocusIdx]
   );
 
+  // Resolves a block's stable id to its current position right before moving
+  // it, instead of trusting a positional idx captured earlier in a drag
+  // gesture (which can go stale if the tree changes mid-drag).
+  const moveBlockById = useCallback(
+    (sourceId: string, destinationIdx: string) => {
+      const sourceIdx = getIdxById(getState().values as IEmailTemplate, sourceId);
+      if (!sourceIdx) return;
+      return moveBlock(sourceIdx, destinationIdx);
+    },
+    [getState, moveBlock]
+  );
+
   const copyBlock = useCallback(
     (idx: string) => {
       let nextFocusIdx: string;
@@ -184,8 +201,10 @@ export function useBlock() {
         console.error('Invalid block');
         return;
       }
-      const copyBlock = cloneDeep(get(values, idx));
-      const index = getIndexByIdx(idx) + 1;
+      const copyBlock = regenerateBlockIds(cloneDeep(get(values, idx)));
+      const sourceIndex = getIndexByIdx(idx);
+      if (sourceIndex === -1) return;
+      const index = sourceIndex + 1;
 
       parent.children.splice(index, 0, copyBlock);
       change(parentIdx, parent);
@@ -214,6 +233,10 @@ export function useBlock() {
           console.error('Page node can not remove');
           return;
         }
+        console.error('Invalid block');
+        return;
+      }
+      if (blockIndex === -1) {
         console.error('Invalid block');
         return;
       }
@@ -270,6 +293,7 @@ export function useBlock() {
     setValueByIdx,
     addBlock,
     moveBlock,
+    moveBlockById,
     copyBlock,
     removeBlock,
     isExistBlock,

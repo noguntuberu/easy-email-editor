@@ -19,6 +19,7 @@ export function EyeIcon({
       </div>
     );
   if (blockData.type === BasicType.PAGE) return null;
+  if (!blockData.data) return null;
 
   return blockData.data.hidden ? (
     <IconFont

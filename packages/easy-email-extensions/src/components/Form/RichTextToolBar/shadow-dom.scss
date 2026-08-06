@@ -42,3 +42,12 @@
   background-color: rgba(26, 24, 20, 0.1);
   margin: 0 2px;
 }
+
+// Tool groups must size to their content. Some tools (e.g. the colour pickers)
+// render an inline `flex: 1` wrapper that is correct inside the attribute panel
+// but, in the toolbar's flex row, makes them stretch and spread the groups apart
+// with large gaps. Pin every direct child to its natural width. `!important` is
+// required to beat the inline style on those wrappers.
+#Tools > * {
+  flex: 0 0 auto !important;
+}
