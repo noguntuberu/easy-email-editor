@@ -25,7 +25,7 @@ export const CollapseWrapper: React.FC<CollapseWrapperProps> = ({ defaultActiveK
   useEffect(() => {
     setActiveKeys([firstKeyRef.current]);
   }, [focusIdx]);
-  const value = focusBlock?.data.value;
+  const value = focusBlock?.data?.value;
 
   const isAdvancedBlockType = isAdvancedBlock(focusBlock?.type);
 

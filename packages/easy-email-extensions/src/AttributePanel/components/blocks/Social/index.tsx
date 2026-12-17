@@ -43,7 +43,7 @@ const options = [
 export function Social() {
   const { focusIdx } = useFocusIdx();
   const { focusBlock } = useBlock();
-  const value = focusBlock?.data.value as ISocial['data']['value'];
+  const value = focusBlock?.data?.value as ISocial['data']['value'];
   if (!value) return null;
 
   return (

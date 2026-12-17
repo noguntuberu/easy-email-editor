@@ -14,11 +14,13 @@ import { TextField } from '@extensions/components/Form';
 export function Section() {
   const { focusBlock, setFocusBlock } = useBlock();
   const { focusIdx } = useFocusIdx();
-  const noWrap = focusBlock?.data.value.noWrap;
+  const noWrap = focusBlock?.data?.value?.noWrap;
 
   const onChange = useCallback(
     checked => {
       if (!focusBlock) return;
+      if (!focusBlock.data) focusBlock.data = { value: {} };
+      if (!focusBlock.data.value) focusBlock.data.value = {};
       focusBlock.data.value.noWrap = checked;
       if (checked) {
         const children = [...focusBlock.children];
