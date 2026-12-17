@@ -10,7 +10,7 @@ import { IPage } from '@go-mailer/easy-email-core';
 export function AddFont() {
   const { focusBlock } = useBlock();
   const { focusIdx } = useFocusIdx();
-  const value: IPage['data']['value'] = focusBlock?.data.value;
+  const value: IPage['data']['value'] = focusBlock?.data?.value;
   return (
     <FieldArray
       name={`${focusIdx}.data.value.fonts`}
@@ -38,7 +38,7 @@ export function AddFont() {
                 vertical
                 spacing='extraTight'
               >
-                {value.fonts?.map((item, index) => {
+                {value?.fonts?.map((item, index) => {
                   return (
                     <div key={index}>
                       <Stack

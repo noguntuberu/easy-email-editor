@@ -11,7 +11,7 @@ type BlockDataItem = Omit<
 export const BlockRenderer = (props: BlockDataItem) => {
   const { data } = props;
   const { mode, context, dataSource } = useEmailRenderContext();
-  if (!data?.data) return null;
+  if (!data?.data?.value) return null;
   if (data.data.hidden) return null;
   const block = BlockManager.getBlockByType(data.type);
   if (!block) return null;

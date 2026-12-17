@@ -16,6 +16,26 @@ import { PreviewEmailProvider } from '../PreviewEmailProvider';
 import { LanguageProvider } from '../LanguageProvider';
 import { overrideErrorLog, restoreErrorLog } from '@/utils/logger';
 
+const safeArrayMutators = {
+  ...arrayMutators,
+  remove: (args: any[], state: any, tools: any) => {
+    const result = arrayMutators.remove(args, state, tools);
+    const [name] = args;
+    if (name && tools.getIn(state.formState.values, name) === undefined) {
+      tools.changeValue(state, name, () => []);
+    }
+    return result;
+  },
+  pop: (args: any[], state: any, tools: any) => {
+    const result = arrayMutators.pop(args, state, tools);
+    const [name] = args;
+    if (name && tools.getIn(state.formState.values, name) === undefined) {
+      tools.changeValue(state, name, () => []);
+    }
+    return result;
+  },
+};
+
 export interface EmailEditorProviderProps<T extends IEmailTemplate = any>
   extends Omit<PropsProviderProps, 'children'> {
   data: T;
@@ -59,7 +79,7 @@ export const EmailEditorProvider = <T extends any>(
       keepDirtyOnReinitialize
       initialValuesEqual={isEqual}
       validate={validationSchema}
-      mutators={{ ...arrayMutators, setFieldTouched: setFieldTouched as any }}
+      mutators={{ ...safeArrayMutators, setFieldTouched: setFieldTouched as any }}
       subscription={{ submitting: true, pristine: true }}
     >
       {() => (

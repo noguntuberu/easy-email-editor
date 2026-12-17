@@ -19,7 +19,7 @@ function getGapColumns(block: IBlockData | null): IBlockData[] {
 
 export function ColumnGap() {
   const { focusBlock, setFocusBlock } = useBlock();
-  const columnGap: number = focusBlock?.data.value.columnGap ?? 0;
+  const columnGap: number = focusBlock?.data?.value?.columnGap ?? 0;
 
   const onChange = useCallback(
     (value?: number) => {
@@ -42,6 +42,8 @@ export function ColumnGap() {
         attrs['padding-right'] = index === columns.length - 1 ? '0px' : `${half}px`;
       });
 
+      if (!nextBlock.data) nextBlock.data = { value: {} };
+      if (!nextBlock.data.value) nextBlock.data.value = {};
       nextBlock.data.value.columnGap = gap;
       setFocusBlock(nextBlock);
     },

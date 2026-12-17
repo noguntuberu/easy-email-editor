@@ -278,6 +278,7 @@ export function useBlock() {
   const setFocusBlockValue = useCallback(
     debounce((val) => {
       if (!focusBlock) return;
+      if (!focusBlock.data) focusBlock.data = { value: {} };
       focusBlock.data.value = val;
       change(focusIdx, { ...focusBlock });
     }),

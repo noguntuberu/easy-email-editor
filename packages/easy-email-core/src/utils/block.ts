@@ -88,7 +88,18 @@ export const regenerateBlockIds = <T extends IBlockData>(node: T): T => {
 export const backfillBlockIds = <T extends IBlockData>(node: T): T => {
   if (!node) return node;
   if (!node.id) node.id = uuidv4();
-  (node.children || []).forEach((child) => backfillBlockIds(child));
+  if (!node.data || typeof node.data !== 'object') {
+    (node as any).data = { value: {} };
+  } else if (!node.data.value || typeof node.data.value !== 'object') {
+    node.data.value = {};
+  }
+  if (!node.attributes || typeof node.attributes !== 'object') {
+    (node as any).attributes = {};
+  }
+  if (!Array.isArray(node.children)) {
+    node.children = [];
+  }
+  node.children.forEach((child) => backfillBlockIds(child));
   return node;
 };
 

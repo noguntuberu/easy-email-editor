@@ -22,13 +22,13 @@ export const HtmlEditor: React.FC<{
   const { focusBlock, setValueByIdx } = useBlock();
   const { pageData } = useEditorContext();
   const { focusIdx } = useFocusIdx();
-  const [content, setContent] = useState(focusBlock?.data.value.content);
+  const [content, setContent] = useState(focusBlock?.data?.value?.content);
 
   const isTable = focusBlock?.type === BasicType.TABLE;
 
   useEffect(() => {
-    setContent(focusBlock?.data.value.content);
-  }, [focusBlock?.data.value.content]);
+    setContent(focusBlock?.data?.value?.content);
+  }, [focusBlock?.data?.value?.content]);
 
   const onClose = () => {
     setVisible(false);
@@ -36,6 +36,8 @@ export const HtmlEditor: React.FC<{
 
   const onSave = () => {
     if (!focusBlock) return;
+    if (!focusBlock.data) focusBlock.data = { value: {} };
+    if (!focusBlock.data.value) focusBlock.data.value = {};
     focusBlock.data.value.content = content;
     setValueByIdx(focusIdx, { ...focusBlock });
     onClose();
@@ -45,15 +47,16 @@ export const HtmlEditor: React.FC<{
     if (!focusBlock) return {};
 
     const attributes = focusBlock.attributes as IText['attributes'];
+    const pageValue = pageData?.data?.value || {};
     return {
-      color: attributes.color || pageData.data.value['text-color'],
-      fontSize: attributes['font-size'] || pageData.data.value['font-size'],
-      fontFamily: attributes['font-family'] || pageData.data.value['font-family'],
-      fontWeight: attributes['font-weight'] || pageData.data.value['font-weight'],
+      color: attributes.color || pageValue['text-color'],
+      fontSize: attributes['font-size'] || pageValue['font-size'],
+      fontFamily: attributes['font-family'] || pageValue['font-family'],
+      fontWeight: attributes['font-weight'] || pageValue['font-weight'],
       backgroundColor: attributes['container-background-color'],
       padding: attributes.padding,
     };
-  }, [focusBlock, pageData.data.value]);
+  }, [focusBlock, pageData?.data?.value]);
 
   return (
     <Drawer
